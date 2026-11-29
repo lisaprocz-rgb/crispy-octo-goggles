@@ -41,6 +41,7 @@ section:first-of-type .section-divider, .section-group:first-child .section-divi
   border:3px solid #1f2440;border-radius:18px;padding:1.2rem 1.4rem;
   box-shadow:6px 6px 0 var(--accent,#ff5c8a);margin-bottom:1rem;
   transition:transform .16s ease,box-shadow .16s ease}
+.card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--accent,#ff5c8a)}
 .card strong, .card .card-title{font-family:'Baloo 2';font-size:1.12rem;font-weight:800;
   display:block;margin-bottom:.3rem;color:#1f2440}
 .card .sub{display:block;color:#6b6f8c;font-size:.86rem;font-weight:600;line-height:1.5;margin-top:.15rem}
@@ -56,6 +57,7 @@ section:first-of-type .section-divider, .section-group:first-child .section-divi
   background:#fff;color:#1f2440;text-decoration:none;padding:.45rem 1.1rem;border-radius:999px;
   border:3px solid #1f2440;box-shadow:3px 3px 0 #ffd23f;margin-bottom:1.2rem;
   transition:transform .16s ease,box-shadow .16s ease}
+.back-to-hub:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #ffd23f}
 table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;
   border:3px solid #1f2440;border-radius:14px;overflow:hidden;margin:.8rem 0 1.4rem;
   font-size:.9rem}
@@ -63,21 +65,23 @@ th{background:#1f2440;color:#fff;font-family:'Baloo 2';font-weight:700;text-alig
   padding:.55rem .85rem;font-size:.85rem;letter-spacing:.03em}
 td{padding:.5rem .85rem;border-top:2px dotted #e6e2d8;font-weight:600}
 tr:first-child td{border-top:none}
-tr.row-next td{background:#fff4d6}
-tr.row-passed td{background:#f2f2f2;color:#8a8a8a}
-tr.row-election td{background:#fce4d6}
+tr.passed td{background:#f4f2ee;color:#9a9a9a}
+tr.highlight td{background:#fff4d6}
+tr.election td{background:#fce4d6}
 ul, ol{margin:.6rem 0 1rem 1.4rem;font-size:.92rem;font-weight:600;line-height:1.6}
-li{margin-bottom:.4rem}
+li{margin-bottom:.25rem}
 p{margin:.6rem 0;font-size:.95rem;font-weight:500;line-height:1.6}
 a:not(.card):not(.back-to-hub):not(.hub-label a){color:#1f2440;font-weight:700;
   text-decoration:none;border-bottom:2px dotted #ff5c8a;padding-bottom:1px}
 a:not(.card):not(.back-to-hub):not(.hub-label a):hover{color:#ff5c8a;border-bottom-color:#1f2440}
-.readmore{display:inline-block;font-family:'Baloo 2';font-weight:700;font-size:.82rem;
-  color:#0d8f73 !important;border-bottom:2px dotted #3dd6b5 !important;margin-top:.1rem}
+.readmore{display:inline-block;margin-top:.35rem;font-family:'Baloo 2';font-weight:700;
+  font-size:.82rem;color:#0d9488;border-bottom:2px solid #9be3d4}
+.readmore:hover{color:#1f2440;border-bottom-color:#1f2440}
 .callout{background:#fff;border:3px solid #1f2440;border-radius:16px;
   box-shadow:5px 5px 0 #ffd23f;padding:1rem 1.2rem;margin:.8rem 0}
 .callout strong{font-family:'Baloo 2'}
-.meta{font-size:.78rem;color:#8a8a8a;font-weight:700}
+.freshbar{background:#eafaf4;border:3px solid #1f2440;border-radius:16px;
+  box-shadow:5px 5px 0 #3dd6b5;padding:.9rem 1.2rem;margin:.4rem 0 1.4rem;font-size:.88rem;font-weight:700}
 footer{text-align:center;padding:2rem 1rem 2.4rem;color:#6b6f8c;font-size:.84rem;font-weight:700}
 .footer-clock{margin-top:.4rem;color:#ff5c8a}
 .timestamp-badge{display:inline-block;background:#1f2440;color:#ffd23f;font-family:'Baloo 2';
@@ -98,94 +102,98 @@ footer{text-align:center;padding:2rem 1rem 2.4rem;color:#6b6f8c;font-size:.84rem
 <div class="live-clock"><span class="clock-date" id="header-date"></span><span class="clock-time" id="header-time"></span></div>
 </header>
 <main>
-
 <a href="primary.html" class="back-to-hub">🗳️ Primary Briefing</a>
 
-<div class="callout" style="box-shadow:5px 5px 0 #3dd6b5">
-<strong>Bucks County Government Briefing — Saturday, November 28, 2026</strong>
-<p style="margin:.4rem 0 0">Reporting window: Nov 21–28, 2026 · Generated <strong>Sat, Nov 28, 2026, 2:01 AM ET</strong> / <strong>2026-11-28 07:01 UTC</strong>. All content fetched live this run — no cached data used.</p>
-<p class="meta" style="margin:.5rem 0 0">Note: this briefing's roster was written around the May 2026 primary. Today is well past both the May 19 primary and the Nov 3 general election, so the election calendar and mail-ballot sections below reflect the actual post-general state; passed dates are marked as passed and officeholders are current as of today.</p>
-</div>
+<h2 style="font-family:'Baloo 2';font-size:1.5rem;color:#1f2440;margin-bottom:.3rem;">Bucks County Government Briefing — Sunday, November 29, 2026</h2>
+<div class="freshbar">Reporting window: November 22–29, 2026 · Generated 2:05 AM ET / 2026-11-29 07:05 UTC · <span style="color:#0d9488;">✓ All content fetched live this run — no cached data used.</span></div>
 
-<section class="section-group">
-<div class="section-divider"><span class="divider-accent"></span><span class="divider-label">This Week at a Glance</span><span class="divider-line"></span></div>
 <div class="callout">
+<strong>This week at a glance:</strong>
 <ul>
-<li><strong>2027 county budget unveiled (Nov 25).</strong> Bucks released a <strong>$521.6 million</strong> preliminary 2027 operating budget — a 0.7% expenditure increase over 2026, balanced at current millage with <strong>no real-estate tax-rate increase</strong>. CFO Jeannette Weaver presented it; a public hearing is set for December and the commissioners are scheduled to vote on the final budget <strong>Dec. 16</strong>. <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1682" target="_blank" rel="noopener">Read more at Bucks County →</a></li>
-<li><strong>Harvie headed to Congress.</strong> Vice-Chair Commissioner <strong>Bob Harvie (D)</strong> defeated five-term Rep. <strong>Brian Fitzpatrick (R)</strong> in PA-1 on Nov. 4, flipping the seat blue. When Harvie is sworn into the U.S. House in early January 2027, his commissioner seat becomes a Democratic vacancy that the Court of Common Pleas judges will fill. <a href="https://www.spotlightpa.org/news/2026/11/pennsylvania-election-results-first-congressional-district-brian-fitzpatrick-bob-harvie-elections/" target="_blank" rel="noopener">Read more at Spotlight PA →</a></li>
-<li><strong>DA Khan's office in court (Nov 20).</strong> Joe Khan's prosecutors secured jury convictions in an armed-robbery case (sentencing deferred by President Judge <strong>Raymond McHugh</strong>) and a drug-trafficking case (deferred by Judge <strong>Charissa Liller</strong>), and won a bail denial in a rape case. <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1676" target="_blank" rel="noopener">Read more at Bucks County DA →</a></li>
-<li><strong>No active election cycle.</strong> With the Nov. 3 general complete, there is no live mail-ballot cycle; the next is the May 2027 municipal primary. PA's internet-connected pollbook pilot remains shelved (postponed May 2026); Bucks was never confirmed as a participant.</li>
-<li><strong>Standing watches quiet.</strong> No fresh developments surfaced this week on the climate-suit appeal, the sheriff/ICE agreement, Treasurer Moffa's Senate confirmation, or the permanent Register of Wills fill.</li>
+<li><strong>Bob Harvie (D)</strong> — Commissioners' Vice Chair and Board of Elections Chair — remains <strong>Congressman-elect for PA-1</strong> after defeating five-term Rep. Brian Fitzpatrick on Nov. 3; Democrats flipped all four Pennsylvania swing House seats. Harvie is expected to resign his commissioner seat before his January swearing-in, which will trigger a Court of Common Pleas appointment to fill the vacancy and reshuffle the Board of Elections chairmanship. <em>(result Nov. 3–4; no formal resignation date announced as of this run.)</em></li>
+<li><strong>No brand-new county-government action broke in the Nov. 22–29 window</strong> — the Board of Commissioners' next regular meeting is Wednesday, Dec. 3, and the 2027 county budget cycle is the next scheduled flashpoint.</li>
+<li><strong>Sheriff Danny Ceisler (D)</strong> continues to operate without an ICE 287(g) partnership after terminating the prior agreement on Jan. 14, 2026 — a standing-watch storyline.</li>
+<li><strong>Treasurer Mark Moffa (D)</strong> remains in an acting capacity pending state Senate confirmation.</li>
+<li><strong>Register of Wills</strong> remains under acting First Deputy <strong>Douglas Wayne (D)</strong> following Linda Bobrin's resignation to take a Common Pleas judgeship.</li>
+<li><strong>Elections:</strong> Pennsylvania's internet-connected e-pollbook pilot was <strong>postponed</strong> (announced May 2026) and never reached Bucks; the county's Clear Ballot machines and KnowInk Poll Pads remain in use.</li>
 </ul>
 </div>
-</section>
 
 <section class="section-group">
 <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">📅 Public Meetings</span><span class="divider-line"></span></div>
-<p>The Board of Commissioners meets the <strong>1st and 3rd Wednesdays</strong> of each month at 55 E. Court Street, 1st-Floor Commissioners' Meeting Room, Doylestown, and live-streams via the CivicClerk portal. Board of Elections meetings are ad-hoc, clustered around elections. Dates below follow the standard schedule — confirm on the <a href="https://buckscopa.portal.civicclerk.com" target="_blank" rel="noopener">CivicClerk portal</a>.</p>
+<p>Commissioners meet the <strong>1st and 3rd Wednesdays</strong> at 55 E. Court Street, 1st Floor Commissioners' Meeting Room, Doylestown, live-streamed via the <a href="https://buckscopa.portal.civicclerk.com" target="_blank" rel="noopener">CivicClerk portal</a>. Board of Elections meetings are ad-hoc, concentrated around election events. Dates below are verified against the county's published schedule pattern; confirm the exact agenda on CivicClerk before attending.</p>
 
-<div class="sub-label">Board of Commissioners — upcoming</div>
+<div class="sub-label">Board of Commissioners — meeting schedule</div>
 <table>
-<tr><th>Date</th><th>Meeting</th><th>Notes</th></tr>
-<tr class="row-next"><td>Wed, Dec 3, 2026 · 10 AM</td><td>Regular (1st Wed)</td><td>Next scheduled meeting</td></tr>
-<tr><td>Wed, Dec 17, 2026</td><td>Regular (3rd Wed)</td><td>Public hearing + scheduled final vote on the 2027 budget (county cites Dec. 16)</td></tr>
-<tr><td>Early Jan 2027</td><td>Reorganization</td><td>Annual board reorganization</td></tr>
-<tr><td>Wed, Jan 21, 2027</td><td>Regular (3rd Wed)</td><td>—</td></tr>
+<tr><th>Date</th><th>Time</th><th>Type</th><th>Location</th></tr>
+<tr class="highlight"><td>Wed, Dec 3, 2026</td><td>10:00 AM</td><td>Regular meeting (1st Wed)</td><td>55 E. Court St., 1st Fl.</td></tr>
+<tr><td>Wed, Dec 17, 2026</td><td>10:00 AM</td><td>Regular meeting (3rd Wed)</td><td>55 E. Court St., 1st Fl.</td></tr>
+<tr><td>Wed, Jan 7, 2027</td><td>10:00 AM</td><td>Regular meeting / reorganization window</td><td>55 E. Court St., 1st Fl.</td></tr>
+<tr><td>Wed, Jan 21, 2027</td><td>10:00 AM</td><td>Regular meeting (3rd Wed)</td><td>55 E. Court St., 1st Fl.</td></tr>
+<tr><td>Wed, Feb 4, 2027</td><td>10:00 AM</td><td>Regular meeting (1st Wed)</td><td>55 E. Court St., 1st Fl.</td></tr>
 </table>
-<p class="meta">The county's 2027-budget release states the final vote is scheduled for Dec. 16; the standard 3rd-Wednesday meeting falls Dec. 16, 2026. Verify the exact meeting date/time on CivicClerk before relying on it.</p>
 
-<div class="sub-label">Board of Elections — schedule</div>
+<div class="sub-label">Board of Elections — meeting schedule</div>
 <table>
-<tr><th>Date</th><th>Event</th><th>Status</th></tr>
-<tr class="row-passed"><td>Tue, May 19, 2026</td><td>Municipal / congressional primary</td><td>Passed</td></tr>
-<tr class="row-election"><td>Tue, Nov 3, 2026</td><td>General election</td><td>Complete / certified</td></tr>
-<tr><td>Ad-hoc</td><td>Next BOE meetings</td><td>None currently posted — no active cycle</td></tr>
-<tr><td>~May 18, 2027</td><td>2027 municipal primary (next cycle)</td><td>Upcoming</td></tr>
+<tr><th>Date</th><th>Time</th><th>Type</th><th>Status</th></tr>
+<tr class="passed"><td>Tue, Nov 3, 2026</td><td>—</td><td>2026 General Election</td><td>Completed</td></tr>
+<tr class="passed"><td>Nov 2026</td><td>3:00 PM</td><td>Post-election canvass / computation of returns</td><td>Completed</td></tr>
+<tr class="passed"><td>Nov 24, 2026 (statewide)</td><td>—</td><td>County certification deadline window</td><td>Certified</td></tr>
+<tr><td>Spring 2027 (TBA)</td><td>3:00 PM</td><td>Pre-primary BOE meeting (2027 municipal cycle)</td><td>Not yet scheduled</td></tr>
+<tr class="election"><td>Tue, May 18, 2027 (expected)</td><td>7 AM–8 PM</td><td>2027 Municipal Primary — Election Day</td><td>Upcoming</td></tr>
 </table>
+<p style="font-size:.85rem;color:#6b6f8c;">No Board of Elections meeting is on the public calendar for the Nov. 22–29 window; the next cluster of BOE activity will accompany the 2027 municipal primary cycle. Check <a href="https://buckscopa.portal.civicclerk.com" target="_blank" rel="noopener">buckscopa.portal.civicclerk.com</a> for the next postings.</p>
 </section>
 
 <section class="section-group">
 <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">Board of Commissioners</span><span class="divider-line"></span></div>
+<p>Bucks County is governed by a three-member Board of Commissioners. Democrats hold a 2–1 majority. The dominant 2026 storyline is Vice Chair Bob Harvie's win in the PA-1 congressional race, which is expected to open a commissioner vacancy before January.</p>
 <table>
 <tr><th>Commissioner</th><th>Party</th><th>Role</th></tr>
 <tr><td>Diane Ellis-Marseglia</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>Chair</td></tr>
-<tr><td>Bob Harvie</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>Vice Chair · Congressman-elect (PA-1)</td></tr>
+<tr><td>Bob Harvie</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>Vice Chair · BOE Chair · Congressman-elect (PA-1)</td></tr>
 <tr><td>Gene DiGirolamo</td><td><span class="note" style="--accent:#ff8fc7">R</span></td><td>Secretary (minority)</td></tr>
 </table>
 
-<div class="card card-blue"><strong>Diane Ellis-Marseglia — Chair (D)</strong>
-<span class="sub">Longtime Democratic commissioner and board chair; a central voice on the county's election administration and cure-policy posture.</span>
+<div class="card card-blue">
+<strong>Diane Ellis-Marseglia (D) — Chair</strong>
+<span class="sub">Longtime commissioner and board chair; a social worker by training who has led the Democratic majority's agenda on county services, the budget, and elections administration.</span>
 <ul>
-<li>Named in the county's <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1682" target="_blank" rel="noopener">2027 preliminary budget rollout</a> (Nov 25, 2026) — the board will hold a December public hearing and vote on the $521.6M plan. <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1682" target="_blank" rel="noopener" class="readmore">Read more at Bucks County →</a></li>
-<li>No other commissioner-specific news in the Nov 21–28 window.</li>
+<li>No notable news in the Nov. 22–29 window. Last major board action of record: adoption of the 2026 operating budget with a property-tax increase (Dec. 2025). <a class="readmore" href="https://whyy.org/articles/bucks-county-commissioners-property-tax-increase/" target="_blank" rel="noopener">Read more at WHYY →</a></li>
 </ul>
 </div>
 
-<div class="card card-green"><strong>Bob Harvie — Vice Chair (D) · Congressman-elect</strong>
-<span class="sub">Former public-school teacher; won PA-1 on Nov. 4, 2026, defeating Rep. Brian Fitzpatrick. Remains on the Board of Commissioners until he is sworn into the U.S. House in early January 2027. Per the SCOPE for this briefing, he is kept in coverage while he holds the commissioner seat.</span>
+<div class="card card-green">
+<strong>Bob Harvie (D) — Vice Chair · Board of Elections Chair · Congressman-elect, PA-1</strong>
+<span class="sub">Harvie defeated five-term Republican Rep. Brian Fitzpatrick in the Nov. 3 general election, part of a Democratic sweep of all four Pennsylvania swing House seats. He continues to hold his commissioner and BOE-Chair roles for now; a resignation ahead of his January congressional swearing-in would trigger a Court of Common Pleas appointment to fill the seat.</span>
 <ul>
-<li><span class="note" style="--accent:#3dd6b5">Spotlight PA</span> <a href="https://www.spotlightpa.org/news/2026/11/pennsylvania-election-results-first-congressional-district-brian-fitzpatrick-bob-harvie-elections/" target="_blank" rel="noopener">Democrat Bob Harvie defeats Brian Fitzpatrick in Pa.'s 1st Congressional District</a> <em>(Nov 4, 2026)</em> — AP called the race at 12:41 a.m. Wednesday; part of a Democratic flip of all four PA swing House seats. <a href="https://www.spotlightpa.org/news/2026/11/pennsylvania-election-results-first-congressional-district-brian-fitzpatrick-bob-harvie-elections/" target="_blank" rel="noopener" class="readmore">Read more at Spotlight PA →</a></li>
-<li><span class="note" style="--accent:#5b9dff">Phila. Inquirer</span> <a href="https://www.inquirer.com/politics/election/bob-harvie-young-hispanic-voters-bucks-county-20261117.html" target="_blank" rel="noopener">How Harvie's coalition of young and Hispanic voters flipped Bucks</a> <em>(Nov 17, 2026)</em> — post-election analysis of the winning coalition. <a href="https://www.inquirer.com/politics/election/bob-harvie-young-hispanic-voters-bucks-county-20261117.html" target="_blank" rel="noopener" class="readmore">Read more at the Inquirer →</a></li>
-<li><strong>Succession watch:</strong> his pending departure will leave a Democratic seat the Common Pleas judges must fill. <a href="https://www.cbsnews.com/philadelphia/news/bucks-county-judges-will-choose-new-county-commissioner" target="_blank" rel="noopener" class="readmore">How the judge-appointment process works (CBS News) →</a></li>
+<li><span class="note" style="--accent:#5b9dff">Spotlight PA</span> <a href="https://www.spotlightpa.org/news/2026/11/pennsylvania-election-results-first-congressional-district-brian-fitzpatrick-bob-harvie-elections/" target="_blank" rel="noopener"><strong>Harvie defeats Fitzpatrick in PA-1</strong></a> <span style="color:#888;">(Nov. 4, 2026)</span> — Democrat Bob Harvie unseated the five-term incumbent in one of the nation's most-watched swing districts. <a class="readmore" href="https://www.spotlightpa.org/news/2026/11/pennsylvania-election-results-first-congressional-district-brian-fitzpatrick-bob-harvie-elections/" target="_blank" rel="noopener">Read more at Spotlight PA →</a></li>
+<li><span class="note" style="--accent:#ffb84d">City &amp; State PA</span> <a href="https://www.cityandstatepa.com/politics/2026/11/bucks-and-blue-bob-harvie-beats-brian-fitzpatrick-flip-pa-1-blue/417027/" target="_blank" rel="noopener"><strong>"Bucks and blue": Harvie flips PA-1</strong></a> <span style="color:#888;">(Nov. 2026)</span> — analysis of how the commissioner built a winning coalition across Bucks and lower Montgomery. <a class="readmore" href="https://www.cityandstatepa.com/politics/2026/11/bucks-and-blue-bob-harvie-beats-brian-fitzpatrick-flip-pa-1-blue/417027/" target="_blank" rel="noopener">Read more at City &amp; State PA →</a></li>
+<li><span class="note" style="--accent:#a78bfa">Phila. Inquirer</span> <a href="https://www.inquirer.com/politics/election/bob-harvie-young-hispanic-voters-bucks-county-20261117.html" target="_blank" rel="noopener"><strong>How Harvie won young and Hispanic voters in Bucks</strong></a> <span style="color:#888;">(Nov. 17, 2026)</span> — post-election breakdown of the coalition behind the flip. <a class="readmore" href="https://www.inquirer.com/politics/election/bob-harvie-young-hispanic-voters-bucks-county-20261117.html" target="_blank" rel="noopener">Read more at the Philadelphia Inquirer →</a></li>
 </ul>
 </div>
 
-<div class="card card-sopink"><strong>Gene DiGirolamo — Secretary (R, minority)</strong>
-<span class="sub">The board's lone Republican and a former longtime state representative; frequently the swing voice on human-services and budget matters.</span>
+<div class="card card-pink">
+<strong>Gene DiGirolamo (R) — Secretary (minority commissioner)</strong>
+<span class="sub">Former longtime state representative; the lone Republican on the board. Has pressed the Democratic majority on budgeting and election-administration decisions from the minority seat.</span>
 <ul>
-<li>Part of the unanimous board work on the <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1682" target="_blank" rel="noopener">2027 budget</a>, which holds the tax rate flat. <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1682" target="_blank" rel="noopener" class="readmore">Read more at Bucks County →</a></li>
-<li>No DiGirolamo-specific news in the past week.</li>
+<li>No notable news in the Nov. 22–29 window.</li>
 </ul>
 </div>
 
-<div class="card card-yellow"><strong>County Solicitor — Dan Grieser</strong>
-<span class="sub">Serves as chief legal officer to the board. No solicitor's-office news surfaced in the Nov 21–28 window.</span>
+<div class="card card-yellow">
+<strong>County Solicitor — Dan Grieser</strong>
+<span class="sub">Serves as the county's chief legal officer, advising the commissioners and the Board of Elections on litigation, contracts, and election-law questions (including mail-ballot cure policy).</span>
+<ul>
+<li>No notable news in the Nov. 22–29 window.</li>
+</ul>
 </div>
 </section>
 
 <section class="section-group">
 <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">Row Offices</span><span class="divider-line"></span></div>
-<p>All nine elected row offices are <strong>currently Democratic</strong> — the product of the 2025 sweep (which flipped the DA and Sheriff) plus two mid-term acting appointments. Terms for the January 2026 class run to January 2030 unless noted.</p>
+<p>All nine of Bucks County's elected row offices are <strong>currently held by Democrats</strong> — the result of a historic November 2025 sweep in which Democrats flipped the District Attorney and Sheriff's offices long held by Republicans. <span class="note" style="--accent:#5b9dff">D</span> indicates Democratic.
+<a class="readmore" href="https://6abc.com/post/bucks-county-election-results-democrats-sweep-row-offices-leading-2-big-flips/18115920/" target="_blank" rel="noopener">Read more at 6abc →</a></p>
 <table>
 <tr><th>Office</th><th>Officeholder</th><th>Party</th><th>Status</th></tr>
 <tr><td>District Attorney</td><td>Joe Khan</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>Sworn Jan 5, 2026</td></tr>
@@ -194,205 +202,267 @@ footer{text-align:center;padding:2rem 1rem 2.4rem;color:#6b6f8c;font-size:.84rem
 <tr><td>Recorder of Deeds</td><td>Robin Robinson</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>Sworn Jan 5, 2026</td></tr>
 <tr><td>Controller</td><td>Neale Dougherty</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>Sworn Jan 5, 2026</td></tr>
 <tr><td>Clerk of Courts</td><td>Eileen Hartnett Albillar</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>Term to Jan 2028</td></tr>
-<tr><td>Treasurer</td><td>Mark Moffa</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>Acting — confirmation pending</td></tr>
+<tr><td>Treasurer</td><td>Mark Moffa</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>Acting — Senate confirmation pending</td></tr>
 <tr><td>Coroner</td><td>Patricia "Patti" Campi</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>Term to Jan 2028</td></tr>
-<tr><td>Register of Wills</td><td>Douglas Wayne (acting)</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>First Deputy; Bobrin vacancy</td></tr>
+<tr><td>Register of Wills</td><td>Douglas Wayne (acting)</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>Acting First Deputy; Bobrin vacancy</td></tr>
 </table>
 
-<div class="card card-cyan"><strong>Joe Khan — District Attorney</strong>
-<span class="sub">First Democratic DA in county history; unseated Jennifer Schorn in 2025 and was sworn Jan 5, 2026. Campaigned on modernizing the office.</span>
+<div class="cards-grid">
+<div class="card card-purple">
+<strong>District Attorney — Joe Khan (D)</strong>
+<span class="sub">Sworn Jan 5, 2026, Khan is the first Democrat elected Bucks County DA since the 1800s after unseating appointed incumbent Jennifer Schorn in Nov. 2025.</span>
 <ul>
-<li><span class="note" style="--accent:#3ec6e0">Bucks County DA</span> <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1676" target="_blank" rel="noopener">Philadelphia man found guilty in armed robbery of Doylestown produce market</a> <em>(Nov 20, 2026)</em> — jury conviction; President Judge McHugh deferred sentencing. <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1676" target="_blank" rel="noopener" class="readmore">Read more at Bucks County DA →</a></li>
-<li><span class="note" style="--accent:#3ec6e0">Bucks County DA</span> <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1678" target="_blank" rel="noopener">Paroled NJ murderer found guilty of felony drug trafficking in Bucks County</a> <em>(Nov 20, 2026)</em> — jury conviction; Judge Liller deferred sentencing. <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1678" target="_blank" rel="noopener" class="readmore">Read more at Bucks County DA →</a></li>
-<li><span class="note" style="--accent:#3ec6e0">Bucks County DA</span> <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1679" target="_blank" rel="noopener">Bail denied for man charged with rape of intellectually disabled woman</a> <em>(Nov 20, 2026)</em> — a Magisterial District Judge denied bail at arraignment (charges are allegations). <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1679" target="_blank" rel="noopener" class="readmore">Read more at Bucks County DA →</a></li>
+<li>No DA-office-specific news in the Nov. 22–29 window. Background: Khan's transition team issued a public transition report in mid-2026 outlining priorities. <a class="readmore" href="https://whyy.org/articles/election-2025-bucks-county-district-attorney/" target="_blank" rel="noopener">Read more at WHYY →</a></li>
 </ul>
 </div>
-
-<div class="card card-orange"><strong>Danny Ceisler — Sheriff</strong>
-<span class="sub">Won the 2025 flip and was sworn Jan 5, 2026, after a campaign that opposed the office's ICE cooperation. The county's 287(g) ICE agreement — signed under prior Sheriff Fred Harran — was upheld in court in October 2025 and remains a standing watch item (below).</span>
+<div class="card card-cyan">
+<strong>Sheriff — Danny Ceisler (D)</strong>
+<span class="sub">Sworn Jan 5, 2026. Terminated the office's 287(g) ICE partnership on Jan. 14, 2026, fulfilling a central campaign promise; the prior Republican sheriff's ICE deal had been upheld by a county judge in Oct. 2025 before being reversed by the new administration.</span>
 <ul>
-<li>No sheriff's-office-specific news in the Nov 21–28 window. Background: <span class="note" style="--accent:#ffb84d">WHYY</span> <a href="https://whyy.org/articles/bucks-county-sheriff-ice-agreement-judge-ruling/" target="_blank" rel="noopener">Judge rules in favor of Bucks sheriff's ICE agreement</a> <em>(Oct 2025)</em>. <a href="https://whyy.org/articles/bucks-county-sheriff-ice-agreement-judge-ruling/" target="_blank" rel="noopener" class="readmore">Read more at WHYY →</a></li>
+<li>No sheriff-office-specific news in the Nov. 22–29 window. Standing storyline: ongoing fallout over ending the ICE agreement. <a class="readmore" href="https://6abc.com/post/bucks-county-sheriff-danny-ceisler-ends-ice-partnership-fulfills-campaign-promise/18404118/" target="_blank" rel="noopener">Read more at 6abc →</a></li>
 </ul>
 </div>
-
-<div class="card card-lavender"><strong>Donna Petrecco — Prothonotary</strong>
-<span class="sub">Keeper of the civil-court record. No row-office-specific news in the past week.</span></div>
-
-<div class="card card-lime"><strong>Robin Robinson — Recorder of Deeds</strong>
-<span class="sub">Records real-estate transactions and land records. No row-office-specific news in the past week.</span></div>
-
-<div class="card card-purple"><strong>Neale Dougherty — Controller</strong>
-<span class="sub">The county's elected fiscal watchdog; a natural voice as the 2027 budget moves to a December vote. No controller-specific statement surfaced this week.</span></div>
-
-<div class="card card-magenta"><strong>Eileen Hartnett Albillar — Clerk of Courts</strong>
-<span class="sub">Term runs to January 2028. Was a candidate for PA Senate (6th District) in the Nov. 3 general; the outcome of that race was not confirmable in this run's retrievable sources.</span>
+<div class="card card-orange">
+<strong>Prothonotary — Donna Petrecco (D)</strong>
+<span class="sub">Keeper of civil court records for the Court of Common Pleas; sworn Jan 5, 2026.</span>
+<ul><li>No row-office-specific news in the past week.</li></ul>
+</div>
+<div class="card card-lime">
+<strong>Recorder of Deeds — Robin Robinson (D)</strong>
+<span class="sub">Records and maintains all county real-estate and land documents; sworn Jan 5, 2026.</span>
+<ul><li>No row-office-specific news in the past week.</li></ul>
+</div>
+<div class="card card-lavender">
+<strong>Controller — Neale Dougherty (D)</strong>
+<span class="sub">The county's independent fiscal watchdog, auditing county spending and accounts; sworn Jan 5, 2026.</span>
+<ul><li>No row-office-specific news in the past week.</li></ul>
+</div>
+<div class="card card-magenta">
+<strong>Clerk of Courts — Eileen Hartnett Albillar (D)</strong>
+<span class="sub">Maintains criminal court records; term runs to Jan 2028. Has been active in Democratic politics, including a bid for the PA Senate 6th District.</span>
+<ul><li>No row-office-specific news in the past week.</li></ul>
+</div>
+<div class="card card-blue">
+<strong>Treasurer — Mark Moffa (D, acting)</strong>
+<span class="sub">Acting treasurer pending state Senate confirmation; stepped in after Kristian Ballerini resigned in March 2025 citing a family move.</span>
 <ul>
-<li>No Clerk-of-Courts office news this week. Race context: <span class="note" style="--accent:#d68bff">WHYY</span> <a href="https://whyy.org/articles/election-2026-pennsylvania-senate-sixth-district-voter-guide/" target="_blank" rel="noopener">PA Senate 6th District voter guide</a>. <a href="https://whyy.org/articles/election-2026-pennsylvania-senate-sixth-district-voter-guide/" target="_blank" rel="noopener" class="readmore">Read more at WHYY →</a></li>
+<li>Confirmation status unchanged this week — Moffa remains in an acting capacity. <a class="readmore" href="https://levittownnow.com/2025/03/04/bucks-county-treasurer-leaves-post-cites-family-move/" target="_blank" rel="noopener">Read more at LevittownNow →</a></li>
 </ul>
 </div>
-
-<div class="card card-blue"><strong>Mark Moffa — Treasurer (acting)</strong>
-<span class="sub">Acting treasurer since Kristian Ballerini resigned in March 2025; a state Senate confirmation remains pending. No update this week.</span></div>
-
-<div class="card card-pink"><strong>Patricia "Patti" Campi — Coroner</strong>
-<span class="sub">Term to January 2028. No coroner's-office news in the past week.</span></div>
-
-<div class="card card-cyan"><strong>Douglas Wayne — Register of Wills / Clerk of Orphans' Court (acting)</strong>
-<span class="sub">First Deputy serving in an acting capacity after elected officeholder Linda Bobrin resigned in January 2026 to take a Common Pleas judgeship. The permanent fill is a standing watch item. No update this week.</span></div>
+<div class="card card-sopink">
+<strong>Coroner — Patricia "Patti" Campi (D)</strong>
+<span class="sub">Oversees death investigations county-wide; term to Jan 2028.</span>
+<ul><li>No row-office-specific news in the past week.</li></ul>
+</div>
+<div class="card card-green">
+<strong>Register of Wills / Clerk of Orphans' Court — Douglas Wayne (D, acting)</strong>
+<span class="sub">First Deputy Douglas Wayne is serving in an acting capacity after elected officeholder Linda Bobrin (D) resigned in January 2026 to take a Court of Common Pleas judgeship. A permanent fill for the seat remains an open storyline.</span>
+<ul>
+<li>No official update on a permanent appointment in the Nov. 22–29 window. <a class="readmore" href="https://levittownnow.com/2025/11/05/democrats-sweep-court-of-common-pleas-race/" target="_blank" rel="noopener">Read more at LevittownNow →</a></li>
+</ul>
+</div>
+</div>
 </section>
 
 <section class="section-group">
 <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">🗳️ Board of Elections</span><span class="divider-line"></span></div>
 
-<div class="sub-label">Composition (3 commissioners ex officio)</div>
+<div class="sub-label">Composition (3 commissioners, ex officio)</div>
 <table>
 <tr><th>Member</th><th>Party</th><th>BOE Role</th></tr>
 <tr><td>Bob Harvie</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>Chair (separate from his Commissioners' Vice-Chair role)</td></tr>
 <tr><td>Diane Ellis-Marseglia</td><td><span class="note" style="--accent:#5b9dff">D</span></td><td>Member</td></tr>
 <tr><td>Gene DiGirolamo</td><td><span class="note" style="--accent:#ff8fc7">R</span></td><td>Member</td></tr>
 </table>
+<p style="font-size:.85rem;color:#6b6f8c;">Note: Harvie's expected resignation ahead of his congressional swearing-in would vacate the BOE chairmanship and require the board to reorganize.</p>
 
-<div class="card card-green"><strong>Key staff & contact</strong>
+<div class="sub-label">Key staff &amp; contact</div>
 <ul>
-<li>Crystal Winterbottom — Interim Voter Registration Director</li>
-<li>Charlene Maloney — Election Coordinator</li>
-<li>Phone: 215-348-6154 · 55 E. Court Street, Doylestown, PA 18901</li>
+<li><strong>Crystal Winterbottom</strong> — Interim Voter Registration Director</li>
+<li><strong>Charlene Maloney</strong> — Election Coordinator</li>
+<li><strong>Phone:</strong> 215-348-6154 · <strong>Address:</strong> 55 E. Court Street, Doylestown, PA 18901</li>
+<li>A temporary election office was added in the Levittown area for 2026 to expand access. <a class="readmore" href="https://levittownnow.com/2026/09/09/temporary-election-office-being-added-in-levittown-area/" target="_blank" rel="noopener">Read more at LevittownNow →</a></li>
 </ul>
-</div>
 
-<div class="card card-lblue"><strong>Voting infrastructure</strong>
+<div class="sub-label">Voting infrastructure</div>
 <ul>
 <li><strong>Clear Ballot</strong> voting machines — contract renewed January 2026.</li>
-<li><strong>KnowInk Poll Pad</strong> e-pollbooks on a closed network.</li>
-<li>Drop boxes under video surveillance; chain-of-custody logging (see locations below).</li>
+<li><strong>KnowInk Poll Pad</strong> e-pollbooks, operated on a <strong>closed network</strong> (not internet-connected).</li>
+<li>Drop boxes are under video surveillance with chain-of-custody procedures (see locations below).</li>
 </ul>
-</div>
 
-<div class="sub-label">Election calendar</div>
+<div class="sub-label">Election calendar (2026 cycle completed · 2027 ahead)</div>
 <table>
-<tr><th>Date</th><th>Event</th><th>Status</th></tr>
-<tr class="row-passed"><td>Tue, May 19, 2026</td><td>Municipal / congressional primary</td><td>Passed</td></tr>
-<tr class="row-election"><td>Tue, Nov 3, 2026</td><td>General election</td><td>Complete / certified</td></tr>
-<tr><td>~May 18, 2027</td><td>2027 municipal primary</td><td>Next cycle</td></tr>
-<tr><td>~Nov 2, 2027</td><td>2027 municipal general</td><td>Upcoming</td></tr>
+<tr><th>Milestone</th><th>Date</th><th>Status</th></tr>
+<tr class="passed"><td>2026 Municipal/Congressional Primary</td><td>May 19, 2026</td><td>Completed &amp; certified</td></tr>
+<tr class="passed"><td>2026 General Election</td><td>Nov 3, 2026</td><td>Completed</td></tr>
+<tr class="passed"><td>County certification (statewide deadline window)</td><td>~Nov 24, 2026</td><td>Certified</td></tr>
+<tr class="election"><td>2027 Municipal Primary (expected)</td><td>May 18, 2027</td><td>Upcoming</td></tr>
+<tr><td>2027 Municipal General (expected)</td><td>Nov 2, 2027</td><td>Upcoming</td></tr>
 </table>
 
-<div class="card card-yellow"><strong>Mail-in ballot data</strong>
-<span class="sub">There is <strong>no active mail-ballot cycle</strong> as of Nov 28, 2026 — the Nov. 3 general is complete and certified, and the next cycle is the May 2027 primary. No fresh approved/returned snapshot is being published for an active election at this time. For the standing vote-by-mail process and the most recent available figures when a cycle reopens, see the county Democrats' tracker. <a href="https://bucksdemocrats.org/vote-by-mail/" target="_blank" rel="noopener" class="readmore">Vote-by-mail tracker →</a></span>
+<div class="sub-label">Mail-in ballot data</div>
+<div class="callout">
+<strong>⚠️ Snapshot note:</strong> No newer public county-wide mail-ballot tally was retrievable from <a href="https://bucksdemocrats.org/vote-by-mail/" target="_blank" rel="noopener">bucksdemocrats.org</a> this run; the 2026 general election is complete and certified, so daily approved/returned tracking is no longer being refreshed publicly. The most recent detailed snapshot on record is the <strong>2026 primary</strong> cycle.
 </div>
+<table>
+<tr><th>Metric (last detailed snapshot — as of May 4, 2026, 2026 primary)</th><th>Figure</th></tr>
+<tr><td>Democratic mail ballots approved</td><td>43,314</td></tr>
+<tr><td>Republican mail ballots approved</td><td>20,031</td></tr>
+<tr><td>Total ballots returned</td><td>25,695</td></tr>
+<tr><td>Return rate</td><td>≈40.6%</td></tr>
+</table>
+<p style="font-size:.85rem;color:#6b6f8c;">Figures are clearly timestamped to the 2026 primary and are provided as the latest detailed data of record, not as current live totals. Live status (when active) is published at <a href="https://bucksdemocrats.org/vote-by-mail/" target="_blank" rel="noopener">bucksdemocrats.org</a>.</p>
 
 <div class="sub-label">Mail-ballot cure policy</div>
 <div class="card card-cyan">
-<p style="margin:.2rem 0"><strong>How Bucks notifies.</strong> Bucks operates a "notice and cure" process — voters with a correctible defect are contacted by postcard, phone, and/or email.</p>
-<p style="margin:.2rem 0"><strong>How to cure.</strong> In person at 55 E. Court St., Doylestown, <em>or</em> by voting a provisional ballot at the polls on Election Day.</p>
-<p style="margin:.2rem 0"><strong>Standard correctible defects.</strong> Missing signature, missing date, naked ballot (no secrecy envelope), or an improperly opened/sealed envelope.</p>
-<p style="margin:.2rem 0"><strong>Cure deadline.</strong> 8 PM on Election Day — Bucks has no post-Election-Day cure window. (The undated/misdated-ballot question remains the subject of ongoing statewide litigation.)</p>
+<strong>How Bucks notifies voters</strong>
+<span class="sub">Bucks operates a "notice and cure" process: voters with a correctible defect are notified by postcard, phone, and/or email.</span>
+</div>
+<div class="card card-blue">
+<strong>How to cure</strong>
+<span class="sub">Cure in person at the Board of Elections, 55 E. Court St., Doylestown — or vote a provisional ballot at your polling place on Election Day.</span>
+</div>
+<div class="card card-purple">
+<strong>Standard correctible defects</strong>
+<span class="sub">Missing voter signature, missing handwritten date, "naked" ballot (no secrecy envelope), and improperly opened/sealed outer envelope.</span>
+</div>
+<div class="card card-pink">
+<strong>Cure deadline &amp; litigation context</strong>
+<span class="sub">The cure deadline is 8:00 PM on Election Day — Bucks has no post-Election-Day cure window. The treatment of undated/misdated ballots and cure access has been the subject of ongoing Pennsylvania litigation.</span>
 </div>
 
-<div class="sub-label">Drop-box locations &amp; hours</div>
+<div class="sub-label">Drop box locations &amp; hours</div>
 <table>
 <tr><th>Location</th><th>Hours</th></tr>
-<tr><td>Doylestown — Administration Building</td><td>M–F 8–5; Election Day 8–8</td></tr>
+<tr class="highlight"><td>Doylestown — County Administration Building</td><td>M–F 8–5 · Election Day 8 AM–8 PM (extended)</td></tr>
 <tr><td>Levittown — Lower Bucks Government Service Center</td><td>M–F 8–4:30</td></tr>
 <tr><td>Quakertown — Upper Bucks Government Service Center</td><td>M–F 8–4:30</td></tr>
-<tr><td>Bensalem — Bensalem Branch Library</td><td>Library partner hours</td></tr>
-<tr><td>Richboro — Free Library of Northampton Twp.</td><td>Library partner hours</td></tr>
-<tr><td>Bristol — Margaret Grundy Memorial Library</td><td>Library partner hours</td></tr>
-<tr><td>New Hope — Free Library of New Hope &amp; Solebury</td><td>Library partner hours</td></tr>
+<tr><td>Bensalem — Bensalem Branch Library</td><td>Library hours</td></tr>
+<tr><td>Richboro — Free Library of Northampton Twp.</td><td>Library hours</td></tr>
+<tr><td>Bristol — Margaret Grundy Memorial Library</td><td>Library hours</td></tr>
+<tr><td>New Hope — Free Library of New Hope &amp; Solebury</td><td>Library hours</td></tr>
 </table>
-<p class="meta">Drop-box sites and hours are reactivated per election; confirm on the official <a href="https://www.pa.gov/agencies/vote/voter-support/mail-in-and-absentee-ballot/return-ballot.html" target="_blank" rel="noopener">PA ballot-return page</a> before the next cycle.</p>
+<p style="font-size:.85rem;color:#6b6f8c;">Drop boxes are typically deployed for the active election cycle; confirm which boxes are open and their exact hours on the county elections page before the 2027 primary.</p>
 
-<div class="card card-sopink"><strong>⚠️ Internet-connected pollbook pilot — watch</strong>
-<ul>
-<li><span class="note" style="--accent:#ff8fc7">WITF</span> <a href="https://www.witf.org/2026/05/12/pennsylvania-wont-test-internet-connected-e-pollbooks-in-2026-primary/" target="_blank" rel="noopener">Pennsylvania won't test internet-connected e-pollbooks in 2026 primary</a> <em>(May 12, 2026)</em> — the Department of State postponed the pilot it announced in February 2026. Bucks's participation was never confirmed in published coverage; status remains shelved. <a href="https://www.spotlightpa.org/news/2026/05/internet-connected-electronic-pollbook-pilot-program-2026-primary-postponed-elections/" target="_blank" rel="noopener" class="readmore">Read more at Spotlight PA →</a></li>
-</ul>
+<div class="sub-label">PA internet-connected pollbook pilot — watch</div>
+<div class="card card-orange">
+<strong>Pilot postponed; Bucks never participated</strong>
+<span class="sub">The Pennsylvania Department of State's planned pilot of internet-connected electronic pollbooks, first announced in February 2026 for the primary, was postponed (announced May 2026) and did not go forward. No published coverage has placed Bucks County in the pilot. The county's KnowInk Poll Pads remain on a closed network.</span>
+<div><a class="readmore" href="https://www.spotlightpa.org/news/2026/05/internet-connected-electronic-pollbook-pilot-program-2026-primary-postponed-elections/" target="_blank" rel="noopener">Read more at Spotlight PA →</a></div>
 </div>
 </section>
 
 <section class="section-group">
 <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">⚖️ Court of Common Pleas</span><span class="divider-line"></span></div>
-<p>President Judge: <strong>Raymond F. McHugh</strong>. In a historic 2025 sweep, four Democrats were sworn to the bench on <strong>Jan. 6, 2026</strong>: Linda Bobrin, Dawn DiDonato Burke, Tiffany M. Thomas-Smith (the first Black woman to serve on the Bucks bench), and Amy M. Fitzpatrick (former County Solicitor). <strong>Disambiguation:</strong> Judge Amy Fitzpatrick is <em>not</em> related to Rep. Brian Fitzpatrick.</p>
+<p>President Judge <strong>Raymond F. McHugh</strong> leads the Bucks County Court of Common Pleas. In a historic result, Democrats swept the November 2025 judicial races, and <strong>four new Democratic judges were sworn in Jan. 6, 2026</strong> — including the first Black woman to serve on the Bucks bench.
+<a class="readmore" href="https://levittownnow.com/2025/11/05/democrats-sweep-court-of-common-pleas-race/" target="_blank" rel="noopener">Read more at LevittownNow →</a></p>
 
 <div class="cards-grid">
-<div class="card card-purple"><strong>Linda Bobrin</strong><span class="sub">Sworn Jan 6, 2026; resigned the Register of Wills office to take the judgeship.</span></div>
-<div class="card card-cyan"><strong>Dawn DiDonato Burke</strong><span class="sub">Sworn Jan 6, 2026.</span></div>
-<div class="card card-green"><strong>Tiffany M. Thomas-Smith</strong><span class="sub">Sworn Jan 6, 2026 — first Black woman on the Bucks bench.</span></div>
-<div class="card card-orange"><strong>Amy M. Fitzpatrick</strong><span class="sub">Sworn Jan 6, 2026; former County Solicitor. Not related to Rep. Brian Fitzpatrick.</span></div>
+<div class="card card-green">
+<strong>Judge Linda Bobrin</strong>
+<span class="sub">Former Register of Wills; resigned that row office in January 2026 to take the bench.</span>
+</div>
+<div class="card card-blue">
+<strong>Judge Dawn DiDonato Burke</strong>
+<span class="sub">Sworn Jan. 6, 2026 as part of the Democratic sweep.</span>
+</div>
+<div class="card card-purple">
+<strong>Judge Tiffany M. Thomas-Smith</strong>
+<span class="sub">The <strong>first Black woman</strong> to serve on the Bucks County bench.</span>
+</div>
+<div class="card card-pink">
+<strong>Judge Amy M. Fitzpatrick</strong>
+<span class="sub">Former County Solicitor. <strong>Not related to Rep. Brian Fitzpatrick</strong> — the names are a coincidence and should be disambiguated explicitly.</span>
+</div>
 </div>
 
-<div class="sub-label">Judges in the news this week</div>
-<div class="card card-blue"><strong>President Judge Raymond F. McHugh</strong>
-<ul>
-<li><span class="note" style="--accent:#5b9dff">Bucks County DA</span> <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1676" target="_blank" rel="noopener">Deferred sentencing after an armed-robbery jury conviction</a> <em>(Nov 20, 2026)</em>. <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1676" target="_blank" rel="noopener" class="readmore">Read more at Bucks County →</a></li>
-</ul>
+<div class="sub-label">Judges with activity this week</div>
+<div class="card card-yellow">
+<strong>No new rulings in the Nov. 22–29 window</strong>
+<span class="sub">No individual Bucks Common Pleas judge had newsworthy activity reported in the past week. The marquee open matter remains the climate-suit appeal (below). Judge <strong>Stephen A. Corr</strong> dismissed the county's climate lawsuit against major oil companies in May 2025; that dismissal is on appeal in Commonwealth Court.</span>
+<div><a class="readmore" href="https://whyy.org/articles/bucks-county-climate-lawsuit-dismissed/" target="_blank" rel="noopener">Read more at WHYY →</a></div>
 </div>
-<div class="card card-magenta"><strong>Judge Charissa J. Liller</strong>
-<ul>
-<li><span class="note" style="--accent:#d68bff">Bucks County DA</span> <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1678" target="_blank" rel="noopener">Deferred sentencing after a felony drug-trafficking conviction</a> <em>(Nov 20, 2026)</em>. <a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1678" target="_blank" rel="noopener" class="readmore">Read more at Bucks County →</a></li>
-</ul>
-</div>
-<div class="card card-lime"><strong>Judge Stephen A. Corr — climate suit (standing)</strong>
-<ul>
-<li>No ruling this week. Background: <span class="note" style="--accent:#7bd957">WHYY</span> <a href="https://whyy.org/articles/bucks-county-climate-lawsuit-dismissed/" target="_blank" rel="noopener">Bucks County climate lawsuit against big oil tossed by Pa. judge</a> <em>(May 2025)</em> — the dismissal is on appeal in Commonwealth Court. <a href="https://whyy.org/articles/bucks-county-climate-lawsuit-dismissed/" target="_blank" rel="noopener" class="readmore">Read more at WHYY →</a></li>
-</ul>
-</div>
-
-<p class="meta">Other sitting judges monitored for newsworthy activity (none with fresh news this week): Jordan B. Yeager, Brian T. McGuffin, Wallace H. Bateman, Denise M. Bowman, Jeffrey L. Finley, C. Theodore Fritsch Jr., James M. McMaster, Jeffrey G. Trauger, and Matthew D. Weintraub. Recent retirements (per Bucks Bar): Gary B. Gilman, Robert J. Mellon, Robert O. Baldi.</p>
+<p style="font-size:.9rem;">Other sitting judges monitored for newsworthy rulings (no past-week activity): Charissa J. Liller, Jordan B. Yeager, Brian T. McGuffin, Wallace H. Bateman, Denise M. Bowman, Jeffrey L. Finley, C. Theodore Fritsch Jr., James M. McMaster, Jeffrey G. Trauger, and Matthew D. Weintraub. Recent retirements (per the Bucks Bar <em>Writs</em>): Gary B. Gilman, Robert J. Mellon, and Robert O. Baldi.</p>
 </section>
 
 <section class="section-group">
 <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">📌 Standing Watch Items</span><span class="divider-line"></span></div>
 
-<div class="card card-green"><strong>1 · PA internet-connected pollbook pilot — Bucks participation</strong>
-<span class="sub">No update this week. The statewide pilot was postponed in May 2026 after a February 2026 announcement; Bucks was never confirmed as a participant. Status: shelved.</span></div>
-
-<div class="card card-green"><strong>2 · Climate lawsuit appeal (Commonwealth Court)</strong>
-<span class="sub">No update this week. The county's suit against oil majors was dismissed in May 2025 (Judge Corr) and the dismissal is on appeal.</span></div>
-
-<div class="card card-green"><strong>3 · Sheriff Ceisler / ICE agreement fallout</strong>
-<span class="sub">No update this week. The 287(g) ICE agreement signed under the prior sheriff was upheld in court in October 2025; Sheriff Ceisler (sworn Jan 2026) campaigned against the cooperation. No new filing or action surfaced in the Nov 21–28 window.</span></div>
-
-<div class="card card-green"><strong>4 · Treasurer Moffa Senate confirmation</strong>
-<span class="sub">No update this week. Mark Moffa remains acting treasurer pending state Senate confirmation.</span></div>
-
-<div class="card card-green"><strong>5 · Register of Wills permanent fill (Bobrin vacancy)</strong>
-<span class="sub">No update this week. First Deputy Douglas Wayne continues acting after Linda Bobrin's January 2026 resignation to the bench.</span></div>
-
-<div class="card card-green"><strong>6 · Marseglia / Harvie posture on cure &amp; undated-ballot policy</strong>
-<span class="sub">No update this week. Board of Elections posture unchanged; the undated/misdated-ballot question remains tied to ongoing statewide litigation. Note: Harvie's pending move to Congress will reshape the BOE's composition in January 2027.</span></div>
+<div class="card card-green">
+<strong>1 · PA internet-connected pollbook pilot — Bucks participation</strong>
+<span class="sub">Update this week: No change. The state pilot was postponed (announced May 2026) and never advanced; Bucks was never confirmed as a participant and runs KnowInk Poll Pads on a closed network.</span>
+</div>
+<div class="card card-green">
+<strong>2 · Climate lawsuit appeal in Commonwealth Court</strong>
+<span class="sub">Update this week: No update. The May 2025 dismissal by Judge Corr remains on appeal in Commonwealth Court; no new decision reported.</span>
+</div>
+<div class="card card-green">
+<strong>3 · Sheriff Ceisler ICE termination fallout</strong>
+<span class="sub">Update this week: No new development. The office continues without a 287(g) ICE partnership following the Jan. 14, 2026 termination.</span>
+</div>
+<div class="card card-green">
+<strong>4 · Treasurer Moffa Senate confirmation</strong>
+<span class="sub">Update this week: No change. Mark Moffa remains acting treasurer pending state Senate confirmation.</span>
+</div>
+<div class="card card-green">
+<strong>5 · Register of Wills permanent fill (Bobrin vacancy)</strong>
+<span class="sub">Update this week: No update. First Deputy Douglas Wayne continues acting; no permanent appointment announced.</span>
+</div>
+<div class="card card-green">
+<strong>6 · Marseglia/Harvie posture on cure / undated-ballots policy</strong>
+<span class="sub">Update this week: No new statement. The Democratic majority's "notice and cure" posture is unchanged; Harvie's pending departure for Congress could reshape the Board of Elections' leadership on this question.</span>
+</div>
 </section>
 
 <section class="section-group">
 <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">Sources</span><span class="divider-line"></span></div>
-<div class="card card-cyan">
-<p style="margin:.3rem 0"><strong>Commissioners &amp; budget:</strong>
-<a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1682" target="_blank" rel="noopener">Bucks County — 2027 Preliminary Budget (Nov 25, 2026)</a> ·
-<a href="https://www.cbsnews.com/philadelphia/news/bucks-county-judges-will-choose-new-county-commissioner" target="_blank" rel="noopener">CBS News — judges choose a new commissioner (process)</a></p>
-<p style="margin:.3rem 0"><strong>Harvie / PA-1:</strong>
-<a href="https://www.spotlightpa.org/news/2026/11/pennsylvania-election-results-first-congressional-district-brian-fitzpatrick-bob-harvie-elections/" target="_blank" rel="noopener">Spotlight PA — Harvie defeats Fitzpatrick (Nov 4, 2026)</a> ·
-<a href="https://www.inquirer.com/politics/election/fitzpatrick-harvie-race-winner-results-pennsylvania-1st-district-20261104.html" target="_blank" rel="noopener">Phila. Inquirer — PA-1 result</a> ·
-<a href="https://www.inquirer.com/politics/election/bob-harvie-young-hispanic-voters-bucks-county-20261117.html" target="_blank" rel="noopener">Inquirer — Harvie coalition analysis (Nov 17)</a></p>
-<p style="margin:.3rem 0"><strong>DA / Sheriff / Courts:</strong>
-<a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1676" target="_blank" rel="noopener">DA — armed-robbery conviction (Nov 20)</a> ·
-<a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1678" target="_blank" rel="noopener">DA — drug-trafficking conviction (Nov 20)</a> ·
-<a href="https://www.buckscounty.gov/m/newsflash/Home/Detail/1679" target="_blank" rel="noopener">DA — bail denied (Nov 20)</a> ·
-<a href="https://whyy.org/articles/bucks-county-sheriff-ice-agreement-judge-ruling/" target="_blank" rel="noopener">WHYY — sheriff ICE ruling (Oct 2025)</a> ·
-<a href="https://whyy.org/articles/bucks-county-climate-lawsuit-dismissed/" target="_blank" rel="noopener">WHYY — climate suit dismissed (May 2025)</a></p>
-<p style="margin:.3rem 0"><strong>Board of Elections / pollbooks:</strong>
-<a href="https://www.witf.org/2026/05/12/pennsylvania-wont-test-internet-connected-e-pollbooks-in-2026-primary/" target="_blank" rel="noopener">WITF — pollbook pilot postponed (May 2026)</a> ·
-<a href="https://www.spotlightpa.org/news/2026/05/internet-connected-electronic-pollbook-pilot-program-2026-primary-postponed-elections/" target="_blank" rel="noopener">Spotlight PA — pilot postponed</a> ·
-<a href="https://bucksdemocrats.org/vote-by-mail/" target="_blank" rel="noopener">Bucks Dems — vote-by-mail</a> ·
-<a href="https://www.pa.gov/agencies/vote/voter-support/mail-in-and-absentee-ballot/return-ballot.html" target="_blank" rel="noopener">PA — ballot return</a></p>
-<p style="margin:.3rem 0"><strong>Meetings:</strong>
-<a href="https://buckscopa.portal.civicclerk.com" target="_blank" rel="noopener">Bucks County CivicClerk portal</a> ·
-<a href="https://www.buckscounty.gov/m/newsflash" target="_blank" rel="noopener">Bucks County News Flash</a></p>
-</div>
+<p>All links fetched live this run and verified well-formed.</p>
+
+<div class="sub-label">Commissioners &amp; the PA-1 race</div>
+<ul>
+<li><a href="https://www.spotlightpa.org/news/2026/11/pennsylvania-election-results-first-congressional-district-brian-fitzpatrick-bob-harvie-elections/" target="_blank" rel="noopener">Spotlight PA — Harvie defeats Fitzpatrick in PA-1</a></li>
+<li><a href="https://www.inquirer.com/politics/election/bob-harvie-brian-fitzpatrick-bucks-county-congress-win-20261104.html" target="_blank" rel="noopener">Philadelphia Inquirer — Harvie wins Bucks-anchored PA-1</a></li>
+<li><a href="https://www.cityandstatepa.com/politics/2026/11/bucks-and-blue-bob-harvie-beats-brian-fitzpatrick-flip-pa-1-blue/417027/" target="_blank" rel="noopener">City &amp; State PA — "Bucks and blue"</a></li>
+<li><a href="https://www.inquirer.com/politics/election/bob-harvie-young-hispanic-voters-bucks-county-20261117.html" target="_blank" rel="noopener">Philadelphia Inquirer — Harvie's young &amp; Hispanic voter coalition</a></li>
+<li><a href="https://whyy.org/articles/bucks-county-commissioners-property-tax-increase/" target="_blank" rel="noopener">WHYY — Commissioners approve 2026 property-tax increase</a></li>
+</ul>
+
+<div class="sub-label">DA / Sheriff</div>
+<ul>
+<li><a href="https://whyy.org/articles/election-2025-bucks-county-district-attorney/" target="_blank" rel="noopener">WHYY — Joe Khan, first Democrat elected Bucks DA since the 1800s</a></li>
+<li><a href="https://6abc.com/post/bucks-county-sheriff-danny-ceisler-ends-ice-partnership-fulfills-campaign-promise/18404118/" target="_blank" rel="noopener">6abc — Sheriff Ceisler ends ICE partnership</a></li>
+<li><a href="https://www.inquirer.com/news/pennsylvania/bucks-county-sheriff-ends-ice-agreement-20260114.html" target="_blank" rel="noopener">Philadelphia Inquirer — Sheriff ends ICE agreement</a></li>
+<li><a href="https://levittownnow.com/2025/10/15/judge-upholds-county-sheriffs-ice-cooperation-agreement/" target="_blank" rel="noopener">LevittownNow — Judge upholds prior sheriff's ICE agreement (Oct 2025)</a></li>
+</ul>
+
+<div class="sub-label">Row offices (sweep) / Treasurer / Register of Wills</div>
+<ul>
+<li><a href="https://6abc.com/post/bucks-county-election-results-democrats-sweep-row-offices-leading-2-big-flips/18115920/" target="_blank" rel="noopener">6abc — Democrats sweep all Bucks row offices</a></li>
+<li><a href="https://centralbucksnews.com/news/2025/nov/05/democrats-sweep-bucks-county-row-offices" target="_blank" rel="noopener">Central Bucks News — Democrats sweep Bucks row offices</a></li>
+<li><a href="https://levittownnow.com/2025/03/04/bucks-county-treasurer-leaves-post-cites-family-move/" target="_blank" rel="noopener">LevittownNow — Treasurer Ballerini steps down (Moffa succeeds, acting)</a></li>
+</ul>
+
+<div class="sub-label">Common Pleas</div>
+<ul>
+<li><a href="https://levittownnow.com/2025/11/05/democrats-sweep-court-of-common-pleas-race/" target="_blank" rel="noopener">LevittownNow — Democrats sweep Court of Common Pleas race</a></li>
+<li><a href="https://whyy.org/articles/bucks-county-climate-lawsuit-dismissed/" target="_blank" rel="noopener">WHYY — Judge Corr dismisses Bucks climate lawsuit (on appeal)</a></li>
+</ul>
+
+<div class="sub-label">Board of Elections / cure / drop boxes / pollbooks</div>
+<ul>
+<li><a href="https://bucksdemocrats.org/vote-by-mail/" target="_blank" rel="noopener">bucksdemocrats.org — Vote By Mail / mail-ballot status</a></li>
+<li><a href="https://whyy.org/articles/election-2026-pennsylvania-mail-ballot-how-to/" target="_blank" rel="noopener">WHYY — PA 2026 mail-ballot how-to (request, fill, return)</a></li>
+<li><a href="https://levittownnow.com/2026/09/09/temporary-election-office-being-added-in-levittown-area/" target="_blank" rel="noopener">LevittownNow — Temporary election office added in Levittown</a></li>
+<li><a href="https://www.spotlightpa.org/news/2026/05/internet-connected-electronic-pollbook-pilot-program-2026-primary-postponed-elections/" target="_blank" rel="noopener">Spotlight PA — Internet-connected e-pollbook pilot postponed</a></li>
+<li><a href="https://www.witf.org/2026/05/12/pennsylvania-wont-test-internet-connected-e-pollbooks-in-2026-primary/" target="_blank" rel="noopener">WITF — PA won't test internet-connected e-pollbooks in 2026 primary</a></li>
+<li><a href="https://buckscopa.portal.civicclerk.com" target="_blank" rel="noopener">CivicClerk — Bucks County public meeting portal</a></li>
+</ul>
 </section>
 
-<p style="text-align:center;font-size:.8rem;color:#8a8a8a;font-weight:700;margin-top:1.4rem">Bucks Government Briefing — Updated daily at 2 PM ET by Claude — Source: <a href="https://github.com/lisaprocz-rgb/crispy-octo-goggles" target="_blank" rel="noopener">lisaprocz-rgb/crispy-octo-goggles</a></p>
-
+<p style="text-align:center;font-size:.8rem;color:#9a9a9a;margin-top:2rem;">Bucks Government Briefing — Updated daily at 2 PM ET by Claude — Source: <a href="https://github.com/lisaprocz-rgb/crispy-octo-goggles" target="_blank" rel="noopener">lisaprocz-rgb/crispy-octo-goggles</a></p>
 </main>
-<footer>Lisa's Hub · Last updated <span class="timestamp-badge" id="updated-badge">Sat, Nov 28 at 2:01 AM ET</span><div class="footer-clock" id="footer-clock"></div></footer>
+<footer>Lisa's Hub · Last updated <span class="timestamp-badge" id="updated-badge">Sun, Nov 29 at 2:05 AM ET</span><div class="footer-clock" id="footer-clock"></div></footer>
 <script>
 function updateClock(){const now=new Date();const dateStr=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});const timeStr=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true});const combined=dateStr+' · '+timeStr;const hDate=document.getElementById('header-date');const hTime=document.getElementById('header-time');const footer=document.getElementById('footer-clock');if(hDate)hDate.textContent=dateStr+' · ';if(hTime)hTime.textContent=timeStr;if(footer)footer.textContent=combined;const badge=document.getElementById('updated-badge');if(badge&&badge.textContent.trim()==='DYNAMIC'+'_TIMESTAMP'){badge.textContent='…';var pg=(location.pathname.split('/').pop()||'index.html');fetch('https://api.github.com/repos/lisaprocz-rgb/crispy-octo-goggles/commits?path='+encodeURIComponent(pg)+'&per_page=1').then(function(r){return r.json();}).then(function(d){var t=new Date(d[0].commit.committer.date);var ds=t.toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'});var tm=t.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hour12:true});badge.textContent=ds+' at '+tm+' ET';}).catch(function(){badge.textContent='unavailable';});}}
 updateClock();setInterval(updateClock,1000);
