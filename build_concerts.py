@@ -115,17 +115,34 @@ def load_sup(excl_keys):
     sup.discard('')
     return sup
 
+# Perf only: the matcher's semantics are unchanged. Previously this recompiled one
+# regex per (show x suppression key) pair -- ~2M compiles per build, which timed out.
+# Patterns are now compiled once per suppression set and results memoized per name.
+_SUP_CACHE = {"sup": None, "pats": None, "memo": {}}
+
+def _sup_pats(sup):
+    if _SUP_CACHE["sup"] is not sup:
+        pats = []
+        for sk in sup:
+            toks = sk.split()
+            if len(toks) == 1 and toks[0] in COMMON_WORDS:
+                continue
+            pats.append(re.compile(r'(?<![a-z0-9])' + re.escape(sk) + r'(?![a-z0-9])'))
+        _SUP_CACHE.update(sup=sup, pats=pats, memo={})
+    return _SUP_CACHE["pats"]
+
 def suppressed(name, sup):
+    pats = _sup_pats(sup)
+    memo = _SUP_CACHE["memo"]
+    if name in memo:
+        return memo[name]
     na, ba = nrm(name), base_key(name)
     if na in sup or ba in sup:
+        memo[name] = True
         return True
-    for sk in sup:
-        toks = sk.split()
-        if len(toks) == 1 and toks[0] in COMMON_WORDS:
-            continue
-        if re.search(r'(?<![a-z0-9])' + re.escape(sk) + r'(?![a-z0-9])', na):
-            return True
-    return False
+    res = any(p.search(na) for p in pats)
+    memo[name] = res
+    return res
 
 MON = {m:i for i,m in enumerate(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],1)}
 def sortkey(d):
