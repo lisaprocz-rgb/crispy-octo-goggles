@@ -4,479 +4,207 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Disney Daily Briefing · Lisa's Hub</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --ink: #2b2250;
-    --paper: #fff8fb;
-    --pink: #ff5c8a; --yellow: #ffd23f; --cyan: #3ec6e0; --purple: #a78bfa;
-    --magenta: #d68bff; --blue: #5b9dff; --green: #3dd6b5; --lime: #7bd957;
-    --orange: #ffb84d; --lblue: #4fc3f7; --sopink: #ff8fc7; --lavender: #b79cff;
-  }
-  body {
-    font-family: 'Nunito', system-ui, sans-serif;
-    color: var(--ink);
-    background-color: #fff3f8;
-    background-image:
-      radial-gradient(circle at 15px 15px, rgba(255,92,138,0.10) 4px, transparent 4px),
-      radial-gradient(circle at 45px 45px, rgba(62,198,224,0.10) 4px, transparent 4px);
-    background-size: 60px 60px;
-    line-height: 1.6;
-    padding: 20px;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 820px; margin: 0 auto; }
-
-  header {
-    background: #fff;
-    border: 4px solid var(--ink);
-    border-radius: 26px;
-    box-shadow: 10px 10px 0 rgba(43,34,80,0.14);
-    padding: 26px 30px 30px;
-    margin-bottom: 30px;
-    position: relative;
-    overflow: hidden;
-  }
-  header::before {
-    content: ""; position: absolute; top: -40px; right: -40px;
-    width: 150px; height: 150px; border-radius: 50%;
-    background: repeating-conic-gradient(var(--sopink) 0 18deg, transparent 18deg 36deg);
-    opacity: 0.35;
-  }
-  .topbar {
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    margin-bottom: 18px; position: relative; z-index: 1;
-  }
-  .back-link {
-    font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 0.9rem;
-    text-decoration: none; color: var(--ink);
-    background: var(--yellow); border: 3px solid var(--ink); border-radius: 30px;
-    padding: 6px 16px; box-shadow: 3px 3px 0 rgba(43,34,80,0.2);
-  }
-  .back-link:hover { transform: translate(1px,1px); box-shadow: 2px 2px 0 rgba(43,34,80,0.2); }
-  .personal-link {
-    margin-left: auto;
-    font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 0.9rem;
-    text-decoration: none; color: #fff;
-    background: var(--magenta); border: 3px solid var(--ink); border-radius: 30px;
-    padding: 6px 16px; box-shadow: 3px 3px 0 rgba(43,34,80,0.2);
-  }
-  .personal-link:hover { transform: translate(1px,1px); box-shadow: 2px 2px 0 rgba(43,34,80,0.2); }
-  h1 {
-    font-family: 'Baloo 2', sans-serif; font-weight: 800;
-    font-size: 2.7rem; line-height: 1.1; letter-spacing: -0.5px;
-    color: var(--ink); text-shadow: 3px 3px 0 #ff8fc7;
-    position: relative; z-index: 1;
-  }
-  .subtitle {
-    font-family: 'Baloo 2', sans-serif; font-weight: 600;
-    font-size: 1.05rem; color: #6a5a9a; margin-top: 8px;
-    position: relative; z-index: 1;
-  }
-  .stamp {
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-    margin-top: 18px; position: relative; z-index: 1;
-  }
-  .pill {
-    font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 0.78rem;
-    border: 3px solid var(--ink); border-radius: 30px; padding: 4px 13px;
-    background: #fff; box-shadow: 2px 2px 0 rgba(43,34,80,0.18);
-  }
-  .pill.et { background: var(--cyan); }
-  .pill.utc { background: var(--lavender); }
-  .pill.live { background: var(--lime); }
-
-  .section-group { margin: 38px 0 0; }
-  .section-divider {
-    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
-  }
-  .section-divider .diamond {
-    width: 16px; height: 16px; background: var(--accent, var(--pink));
-    border: 3px solid var(--ink); transform: rotate(45deg); flex: 0 0 auto;
-  }
-  .divider-label {
-    font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.5rem;
-    color: var(--ink); white-space: nowrap;
-  }
-  .divider-line {
-    flex: 1; height: 4px; background: var(--ink); border-radius: 4px; opacity: 0.85;
-  }
-  .section-group.alert .divider-label { color: #c0392b; }
-  .section-group.alert .diamond { background: #ff5c5c; }
-
-  .cards-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-    gap: 18px;
-  }
-  .card {
-    --accent: var(--pink);
-    background: #fff; border: 4px solid var(--ink); border-radius: 20px;
-    box-shadow: 7px 7px 0 rgba(43,34,80,0.13);
-    padding: 20px 20px 18px; position: relative;
-    border-top: 10px solid var(--accent);
-  }
-  .card-pink { --accent: var(--pink); }
-  .card-yellow { --accent: var(--yellow); }
-  .card-cyan { --accent: var(--cyan); }
-  .card-purple { --accent: var(--purple); }
-  .card-magenta { --accent: var(--magenta); }
-  .card-blue { --accent: var(--blue); }
-  .card-green { --accent: var(--green); }
-  .card-lime { --accent: var(--lime); }
-  .card-orange { --accent: var(--orange); }
-  .card-lblue { --accent: var(--lblue); }
-  .card-sopink { --accent: var(--sopink); }
-  .card-lavender { --accent: var(--lavender); }
-  .card .headline { font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 1.12rem; line-height: 1.3; display: block; }
-  .card .headline a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 3px; }
-  .card .headline a:hover { color: var(--pink); }
-  .card .sub { display: block; margin-top: 9px; font-size: 0.97rem; color: #4a4170; }
-  .card .note {
-    display: inline-block; margin-top: 12px;
-    font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 0.72rem;
-    text-transform: uppercase; letter-spacing: 0.5px;
-    background: var(--accent); color: var(--ink);
-    border: 2px solid var(--ink); border-radius: 20px; padding: 3px 11px;
-  }
-  .readmore { margin-top: 12px; }
-  .readmore a {
-    font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 0.85rem;
-    text-decoration: none; color: var(--ink);
-    background: var(--accent); border: 3px solid var(--ink); border-radius: 30px;
-    padding: 5px 14px; display: inline-block; box-shadow: 2px 2px 0 rgba(43,34,80,0.18);
-  }
-  .readmore a:hover { transform: translate(1px,1px); box-shadow: 1px 1px 0 rgba(43,34,80,0.18); }
-
-  .callout {
-    background: #fff; border: 4px dashed var(--ink); border-radius: 18px;
-    padding: 18px 20px; margin-top: 4px; font-size: 0.97rem; color: #4a4170;
-  }
-  .callout.top {
-    border-style: solid; background: #fff6d6; border-color: var(--ink);
-    box-shadow: 7px 7px 0 rgba(43,34,80,0.13); margin-bottom: 8px;
-  }
-  .callout .lead {
-    font-family: 'Baloo 2', sans-serif; font-weight: 800; color: var(--ink);
-    display: block; margin-bottom: 5px; font-size: 1.05rem;
-  }
-  .callout a { color: var(--pink); font-weight: 700; }
-
-  footer {
-    margin-top: 44px; background: var(--ink); color: #fff;
-    border-radius: 22px; padding: 22px 26px; text-align: center;
-    font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 0.9rem;
-  }
-  footer .updated {
-    display: inline-block; margin-top: 8px; background: var(--sopink); color: var(--ink);
-    border-radius: 30px; padding: 4px 15px; font-weight: 700; font-size: 0.82rem;
-  }
-
-  @media (max-width: 600px) {
-    body { padding: 12px; }
-    h1 { font-size: 2rem; }
-    header { padding: 20px 18px 24px; }
-    .cards-grid { grid-template-columns: 1fr; }
-    .divider-label { font-size: 1.25rem; }
-    .personal-link { margin-left: 0; }
-  }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;min-height:100vh;color:#1f2440;
+  background:#fff8f0;
+  background-image:radial-gradient(#ffd23f 2px,transparent 2px),
+                   radial-gradient(#ff5c8a 2px,transparent 2px);
+  background-size:60px 60px;background-position:0 0,30px 30px}
+header{text-align:center;padding:2.6rem 1.5rem 1.8rem;position:relative}
+.hub-label{font-family:'Baloo 2';font-weight:700;font-size:.78rem;letter-spacing:.28em;
+  text-transform:uppercase;color:#ff5c8a;margin-bottom:.6rem}
+.hub-label a{color:#ff5c8a;text-decoration:none;border-bottom:2px dotted #ff5c8a;padding-bottom:2px}
+.hub-label a:hover{color:#1f2440;border-bottom-color:#1f2440}
+h1{font-family:'Baloo 2';font-size:clamp(2.2rem,6.5vw,4rem);font-weight:800;color:#1f2440;
+  line-height:1;text-shadow:4px 4px 0 #ff8fc7}
+.subtitle{font-size:.95rem;margin-top:.75rem;color:#6b6f8c;font-weight:700}
+.personal-link{display:inline-block;margin-top:.8rem;font-family:'Baloo 2';font-weight:700;font-size:.8rem;
+  background:#1f2440;color:#ffd2e4;text-decoration:none;padding:.4rem 1rem;border-radius:999px;
+  box-shadow:3px 3px 0 #ff8fc7;letter-spacing:.04em}
+.personal-link:hover{transform:translate(-1px,-1px)}
+.gold-line{width:120px;height:8px;margin:1.1rem auto 0;border-radius:8px;
+  background:repeating-linear-gradient(90deg,#ff5c8a 0 16px,#3ec6e0 16px 32px,#ffd23f 32px 48px)}
+.live-clock{margin-top:1.1rem;display:inline-block;background:#1f2440;color:#fff;
+  padding:.5rem 1.3rem;border-radius:14px;font-family:'Baloo 2';font-weight:600;
+  font-size:.92rem;box-shadow:4px 4px 0 #ff5c8a}
+.live-clock .clock-date{color:#ffd23f}.live-clock .clock-time{color:#fff}
+main{max-width:1080px;margin:0 auto;padding:1rem 1.4rem 4rem}
+.freshnote{text-align:center;font-size:.8rem;font-weight:700;color:#3dd6b5;margin:.2rem 0 .4rem}
+.section-divider{display:flex;align-items:center;gap:.9rem;margin:2.4rem 0 1.2rem}
+section:first-of-type .section-divider, .section-group:first-child .section-divider{margin-top:.4rem}
+.divider-accent{width:22px;height:22px;background:#ffd23f;border:3px solid #1f2440;
+  border-radius:6px;transform:rotate(45deg);flex-shrink:0}
+.divider-label{font-family:'Baloo 2';font-size:1.4rem;font-weight:800;color:#1f2440;
+  background:#fff;padding:.1rem .9rem;border:3px solid #1f2440;border-radius:14px;
+  box-shadow:3px 3px 0 #3ec6e0}
+.divider-line{flex:1;height:4px;border-radius:4px;background:#1f2440;opacity:.15}
+.sub-label{font-family:'Baloo 2';font-weight:700;font-size:.95rem;color:#1f2440;
+  margin:1.2rem 0 .6rem;text-transform:uppercase;letter-spacing:.06em}
+.card{position:relative;display:block;background:#fff;color:#1f2440;text-decoration:none;
+  border:3px solid #1f2440;border-radius:18px;padding:1.2rem 1.4rem;
+  box-shadow:6px 6px 0 var(--accent,#ff5c8a);margin-bottom:1rem;
+  transition:transform .16s ease,box-shadow .16s ease}
+.card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--accent,#ff5c8a)}
+.card strong, .card .card-title{font-family:'Baloo 2';font-size:1.12rem;font-weight:800;
+  display:block;margin-bottom:.3rem;color:#1f2440}
+.card strong a{color:#1f2440;text-decoration:none;border-bottom:2px solid var(--accent,#ff5c8a)}
+.card strong a:hover{color:#ff5c8a}
+.card .sub{display:block;color:#6b6f8c;font-size:.86rem;font-weight:600;line-height:1.5;margin-top:.15rem}
+.card .note{color:#1f2440;font-size:.74rem;font-weight:800;display:inline-block;
+  background:var(--accent,#ffd23f);padding:.2rem .65rem;border-radius:999px;
+  border:2px solid #1f2440;margin:.4rem .35rem .15rem 0;letter-spacing:.04em;text-transform:uppercase}
+.readmore{margin-top:.5rem}
+.readmore a{display:inline-block;font-family:'Baloo 2';font-weight:700;font-size:.8rem;
+  color:#1f2440;text-decoration:none;background:var(--accent,#ffd23f);
+  padding:.3rem .8rem;border-radius:999px;border:2px solid #1f2440;box-shadow:2px 2px 0 #1f2440}
+.readmore a:hover{transform:translate(-1px,-1px)}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem}
+.card-pink{--accent:#ff5c8a}.card-yellow{--accent:#ffd23f}.card-cyan{--accent:#3ec6e0}
+.card-purple{--accent:#a78bfa}.card-magenta{--accent:#d68bff}.card-blue{--accent:#5b9dff}
+.card-green{--accent:#3dd6b5}.card-lime{--accent:#7bd957}.card-orange{--accent:#ffb84d}
+.card-lblue{--accent:#4fc3f7}.card-sopink{--accent:#ff8fc7}.card-lavender{--accent:#b79cff}
+.back-to-hub{display:inline-block;font-family:'Baloo 2';font-size:.85rem;font-weight:700;
+  background:#fff;color:#1f2440;text-decoration:none;padding:.45rem 1.1rem;border-radius:999px;
+  border:3px solid #1f2440;box-shadow:3px 3px 0 #ffd23f;margin-bottom:1.2rem;
+  transition:transform .16s ease,box-shadow .16s ease}
+.back-to-hub:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #ffd23f}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;
+  border:3px solid #1f2440;border-radius:14px;overflow:hidden;margin:.8rem 0 1.4rem;
+  font-size:.9rem}
+th{background:#1f2440;color:#fff;font-family:'Baloo 2';font-weight:700;text-align:left;
+  padding:.55rem .85rem;font-size:.85rem;letter-spacing:.03em}
+td{padding:.5rem .85rem;border-top:2px dotted #e6e2d8;font-weight:600}
+tr:first-child td{border-top:none}
+ul, ol{margin:.6rem 0 1rem 1.4rem;font-size:.92rem;font-weight:600;line-height:1.6}
+li{margin-bottom:.25rem}
+p{margin:.6rem 0;font-size:.95rem;font-weight:500;line-height:1.6}
+a:not(.card):not(.back-to-hub):not(.hub-label a):not(.personal-link){color:#1f2440;font-weight:700;
+  text-decoration:none;border-bottom:2px dotted #ff5c8a;padding-bottom:1px}
+.callout{background:#fff;border:3px solid #1f2440;border-radius:16px;
+  box-shadow:5px 5px 0 #ffd23f;padding:1rem 1.2rem;margin:.8rem 0}
+.callout strong{font-family:'Baloo 2'}
+.callout.alert{box-shadow:5px 5px 0 #ff5c8a}
+footer{text-align:center;padding:2rem 1rem 2.4rem;color:#6b6f8c;font-size:.84rem;font-weight:700}
+.footer-clock{margin-top:.4rem;color:#ff5c8a}
+.timestamp-badge{display:inline-block;background:#1f2440;color:#ffd23f;font-family:'Baloo 2';
+  font-weight:700;font-size:.78rem;padding:.25rem .75rem;border-radius:999px;letter-spacing:.04em}
+@media (max-width:600px){
+  h1{font-size:2.4rem}
+  main{padding:1rem .9rem 3rem}
+  .card{padding:1rem 1.1rem}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<header>
+<div class="hub-label"><a href="index.html">← Lisa's Hub</a></div>
+<h1>✨ Disney Daily Briefing</h1>
+<div class="subtitle">Parks · DVC · Cruise fleet · Dining · Upcoming events</div>
+<div><a class="personal-link" href="https://docs.google.com/document/d/1yo9L1eVBVuJWg4m5xF9rI6LfJA-Gh8Unlg-FRm-vWm4/edit" target="_blank" rel="noopener">🔒 Personal Briefing →</a></div>
+<div class="gold-line"></div>
+<div class="live-clock"><span class="clock-date" id="header-date"></span><span class="clock-time" id="header-time"></span></div>
+</header>
+<main>
+<div class="freshnote">Generated: Fri, Dec 11 at 3:38 AM ET · 2026-12-11 08:38 UTC — all content fetched live this run, no cached data used.</div>
 
-  <header>
-    <div class="topbar">
-      <a class="back-link" href="index.html">&larr; Lisa's Hub</a>
-      <a class="personal-link" href="https://docs.google.com/document/d/1yo9L1eVBVuJWg4m5xF9rI6LfJA-Gh8Unlg-FRm-vWm4/edit" target="_blank" rel="noopener">&#128274; Personal Briefing &rarr;</a>
-    </div>
-    <h1>&#10024; Disney Daily Briefing</h1>
-    <div class="subtitle">Parks &middot; DVC &middot; Cruise fleet &middot; Dining &middot; Upcoming events</div>
-    <div class="stamp">
-      <span class="pill et">Checked: Thu, Dec 10 at 3:37 AM ET</span>
-      <span class="pill utc">2026-12-10 08:37 UTC</span>
-      <span class="pill live">&#9889; All content fetched live this run &mdash; no cached data used</span>
-    </div>
-  </header>
+<div class="callout alert"><strong>⏳ DVC Banking — action note (February Use Year):</strong><span class="sub">The <em>DVC Points Info</em> file in your Obsidian vault couldn't be read this run (local folder access was denied by auto mode), so the current UY 2026 points balance could not be verified. For the record: the February-UY banking deadline (Sep 30, 2026) has <strong>already passed</strong>. Any <strong>unbanked UY 2026 points now expire January 31, 2027</strong> — if you have points remaining, use, rent, or transfer them before then. Next refresh: Feb 1, 2027 (+780 pts: RR 350 / BLT 215 / AKL 215). To confirm your balance, re-grant the vault folder or check the DVC Member site → My DVC Reservations.</span></div>
 
-  <div class="section-group alert" style="--accent:#ff5c5c;">
-    <div class="section-divider"><span class="diamond"></span><span class="divider-label">&#128188; Corporate &amp; Business</span><span class="divider-line"></span></div>
-    <div class="cards-grid">
-
-      <div class="card card-pink">
-        <span class="headline"><a href="https://www.wsls.com/business/2026/11/17/disney-theme-parks-and-streaming-services-thrive-as-new-ceo-seeks-3-billion-in-cost-savings/" target="_blank" rel="noopener">Disney Q4 FY2026: revenue up 16% to $25.95B; CEO targets $3B in cost savings</a></span>
-        <span class="sub">Fiscal Q4 (ended Oct. 3) beat estimates &mdash; net income $2.61B ($1.51/share). Experiences operating income rose 20% to $2.25B with park attendance up 11%. CEO Josh D'Amaro and CFO Hugh Johnston set a goal of $3B in cost savings by FY2029 via layoffs, IT and real-estate consolidation.</span>
-        <span class="note">The Walt Disney Company (AP) &middot; Nov 17, 2026</span>
-        <div class="readmore"><a href="https://www.wsls.com/business/2026/11/17/disney-theme-parks-and-streaming-services-thrive-as-new-ceo-seeks-3-billion-in-cost-savings/" target="_blank" rel="noopener">Read more at WSLS/AP &rarr;</a></div>
-      </div>
-
-      <div class="card card-magenta">
-        <span class="headline"><a href="https://www.thewrap.com/industry-news/business/disney-earnings-q4-2026/" target="_blank" rel="noopener">Disney+ &amp; Hulu Q4 streaming profit climbs to $824M ahead of unified app</a></span>
-        <span class="sub">Entertainment streaming revenue rose 17% to $11.89B as Disney finishes folding Hulu into Disney+. Hulu + Live TV subscribers have gained 100 live channels inside Disney+, and TikTok-created content is set to debut on Disney+ on December 18.</span>
-        <span class="note">TheWrap / MickeyBlog &middot; Dec 8, 2026</span>
-        <div class="readmore"><a href="https://www.thewrap.com/industry-news/business/disney-earnings-q4-2026/" target="_blank" rel="noopener">Read more at TheWrap &rarr;</a></div>
-      </div>
-
-      <div class="card card-pink">
-        <span class="headline"><a href="https://www.hollywoodreporter.com/tv/tv-news/espn-chief-talks-joe-buck-troy-aikman-conflict-super-bowl-1236766026/" target="_blank" rel="noopener">ESPN chief addresses Joe Buck&ndash;Troy Aikman rift before first ESPN Super Bowl</a></span>
-        <span class="sub">With ESPN hosting its first Super Bowl in February 2027, chairman Jimmy Pitaro called the reported tension between its lead announcers "top of mind," saying he expects both to stay professional through the game. Aikman's agent has said it will be his last game at ESPN.</span>
-        <span class="note">The Hollywood Reporter &middot; Dec 8, 2026</span>
-        <div class="readmore"><a href="https://www.hollywoodreporter.com/tv/tv-news/espn-chief-talks-joe-buck-troy-aikman-conflict-super-bowl-1236766026/" target="_blank" rel="noopener">Read more at The Hollywood Reporter &rarr;</a></div>
-      </div>
-
-    </div>
+<section class="section-group">
+  <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">💼 Corporate &amp; Business</span><span class="divider-line"></span></div>
+  <div class="cards-grid">
+    <div class="card card-pink"><strong><a href="https://themainstreetmouse.com/2026/11/17/disney-earnings-fiscal-2026-parks-record-3-billion-cost-savings/" target="_blank" rel="noopener">Q4/FY2026 earnings: record parks year — and $3 billion in new cost cuts</a></strong><span class="sub">Disney closed fiscal 2026 with its Experiences/parks segment at record levels, but management paired the results with a plan to strip roughly $3 billion in costs out of the company by 2029, signaling more belt-tightening ahead.</span><span class="note">The Main Street Mouse · Nov 17, 2026</span><div class="readmore"><a href="https://themainstreetmouse.com/2026/11/17/disney-earnings-fiscal-2026-parks-record-3-billion-cost-savings/" target="_blank" rel="noopener">Read more at The Main Street Mouse →</a></div></div>
+    <div class="card card-magenta"><strong><a href="https://www.thestreet.com/employment/walt-disney-company-more-layoffs-392-million-dollars-severance-costs" target="_blank" rel="noopener">More layoffs confirmed after $392M in severance costs</a></strong><span class="sub">Disney disclosed about $392 million in severance charges tied to 2026 workforce reductions and confirmed additional job cuts are still coming as part of the cost-savings push.</span><span class="note">TheStreet · Nov 2026</span><div class="readmore"><a href="https://www.thestreet.com/employment/walt-disney-company-more-layoffs-392-million-dollars-severance-costs" target="_blank" rel="noopener">Read more at TheStreet →</a></div></div>
+    <div class="card card-pink"><strong><a href="https://www.thewrap.com/industry-news/business/disney-earnings-q4-2026/" target="_blank" rel="noopener">Targeting $3B in savings by 2029</a></strong><span class="sub">Coverage of the earnings call frames the cost program as a multi-year effort, with managers across divisions asked to find efficiencies even as parks and streaming post strong numbers.</span><span class="note">TheWrap · Nov 2026</span><div class="readmore"><a href="https://www.thewrap.com/industry-news/business/disney-earnings-q4-2026/" target="_blank" rel="noopener">Read more at TheWrap →</a></div></div>
   </div>
+</section>
 
-  <div class="section-group" style="--accent:var(--sopink);">
-    <div class="section-divider"><span class="diamond"></span><span class="divider-label">&#127984; Parks News</span><span class="divider-line"></span></div>
-    <div class="cards-grid">
-
-      <div class="card card-sopink">
-        <span class="headline"><a href="https://insidethemagic.net/?p=859182" target="_blank" rel="noopener">December refurb calendar: Tiana's Bayou Adventure reopens Dec 18</a></span>
-        <span class="sub">Magic Kingdom's Tiana's Bayou Adventure (closed since Nov 2) is scheduled to reopen Friday, Dec 18. Walt Disney's Carousel of Progress stays closed through the holidays (eyeing late spring 2027), and the Walt Disney World Railroad is running without its Frontierland station.</span>
-        <span class="note">Inside the Magic &middot; Nov 30, 2026</span>
-        <div class="readmore"><a href="https://insidethemagic.net/?p=859182" target="_blank" rel="noopener">Read more at Inside the Magic &rarr;</a></div>
-      </div>
-
-      <div class="card card-pink">
-        <span class="headline"><a href="https://www.wdwinfo.com/walt-disney-world/what-disney-world-rides-are-closed-right-now-and-whats-closing-next/" target="_blank" rel="noopener">Water parks: Typhoon Lagoon closed until Jan 27; Blizzard Beach open</a></span>
-        <span class="sub">Typhoon Lagoon has been closed since Sept 9 and is set to reopen Jan 27, 2027, leaving Blizzard Beach as December's operating water park &mdash; though some days are suspended and Slush Gusher is under refurbishment. Several resort pool bars and Trader Sam's Tiki Terrace are also mid-refurb.</span>
-        <span class="note">WDWInfo &middot; Updated Dec 2026</span>
-        <div class="readmore"><a href="https://www.wdwinfo.com/walt-disney-world/what-disney-world-rides-are-closed-right-now-and-whats-closing-next/" target="_blank" rel="noopener">Read more at WDWInfo &rarr;</a></div>
-      </div>
-
-      <div class="card card-magenta">
-        <span class="headline"><a href="https://allears.net/2026/12/08/disney-world-permanently-closes-6-attractions-this-year/" target="_blank" rel="noopener">AllEars recaps the 6 Disney World attractions that closed for good in 2026</a></span>
-        <span class="sub">A year-end roundup of the Walt Disney World attractions and experiences that shut their doors permanently in 2026 &mdash; useful context for anyone building a 2027 park touring plan.</span>
-        <span class="note">AllEars.Net &middot; Dec 8, 2026</span>
-        <div class="readmore"><a href="https://allears.net/2026/12/08/disney-world-permanently-closes-6-attractions-this-year/" target="_blank" rel="noopener">Read more at AllEars &rarr;</a></div>
-      </div>
-
-    </div>
+<section class="section-group">
+  <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">🎡 Parks News</span><span class="divider-line"></span></div>
+  <div class="cards-grid">
+    <div class="card card-sopink"><strong><a href="https://insidethemagic.net/?p=859182" target="_blank" rel="noopener">Tiana's Bayou Adventure reopens Dec 18</a></strong><span class="sub">The Magic Kingdom log flume, down for refurbishment since Nov 2, is scheduled to return Friday, December 18, 2026 — back in time for the holiday crowds.</span><span class="note">Inside the Magic · Nov 30, 2026</span><div class="readmore"><a href="https://insidethemagic.net/?p=859182" target="_blank" rel="noopener">Read more at Inside the Magic →</a></div></div>
+    <div class="card card-pink"><strong><a href="https://insidethemagic.net/?p=859182" target="_blank" rel="noopener">Typhoon Lagoon closed — reopens Jan 27, 2027</a></strong><span class="sub">The water park has been closed since September 9 for its seasonal refurbishment and is set to reopen January 27, 2027; Blizzard Beach's Slush Gusher is also down through December.</span><span class="note">Inside the Magic · Nov 30, 2026</span><div class="readmore"><a href="https://insidethemagic.net/?p=859182" target="_blank" rel="noopener">Read more at Inside the Magic →</a></div></div>
+    <div class="card card-magenta"><strong><a href="https://www.wdwinfo.com/walt-disney-world/what-disney-world-rides-are-closed-right-now-and-whats-closing-next/" target="_blank" rel="noopener">Carousel of Progress reimagining continues</a></strong><span class="sub">The classic Tomorrowland attraction remains closed for a major reimagining (anticipated reopening late spring 2027), and the WDW Railroad's Frontierland station is still offline, so no full round-trip is running.</span><span class="note">WDWInfo · closures tracker</span><div class="readmore"><a href="https://www.wdwinfo.com/walt-disney-world/what-disney-world-rides-are-closed-right-now-and-whats-closing-next/" target="_blank" rel="noopener">Read more at WDWInfo →</a></div></div>
   </div>
+</section>
 
-  <div class="section-group" style="--accent:var(--orange);">
-    <div class="section-divider"><span class="diamond"></span><span class="divider-label">&#127869;&#65039; EPCOT Festivals</span><span class="divider-line"></span></div>
-    <div class="cards-grid">
-
-      <div class="card card-orange">
-        <span class="headline"><a href="https://blogmickey.com/2026/11/2026-epcot-festival-of-the-holidays-full-menus-revealed-new-kiosks-98-new-items/" target="_blank" rel="noopener">EPCOT Festival of the Holidays: 98 new items &amp; new Holiday Kitchens</a></span>
-        <span class="sub">The Festival of the Holidays is in full swing now through late December. Full Holiday Kitchen menus revealed 98 new items across the Holiday Marketplaces this year, with new kiosks joining the lineup &mdash; a Figment Christmas popcorn bucket is among the season's buzzy collectibles.</span>
-        <span class="note">BlogMickey &middot; Nov 12, 2026</span>
-        <div class="readmore"><a href="https://blogmickey.com/2026/11/2026-epcot-festival-of-the-holidays-full-menus-revealed-new-kiosks-98-new-items/" target="_blank" rel="noopener">Read more at BlogMickey &rarr;</a></div>
-      </div>
-
-      <div class="card card-yellow">
-        <span class="headline"><a href="https://www.wdwinfo.com/walt-disney-world/epcot/98-new-treats-epcot-festival-of-the-holidays-foodie-guide-2026/" target="_blank" rel="noopener">Foodie Guide: 98 new treats at the 2026 Festival of the Holidays</a></span>
-        <span class="sub">A full walk-through of the Holiday Kitchen booths and what's actually worth the sip and bite this season, paired with the returning Candlelight Processional at the America Gardens Theatre.</span>
-        <span class="note">WDWInfo &middot; Nov 2026</span>
-        <div class="readmore"><a href="https://www.wdwinfo.com/walt-disney-world/epcot/98-new-treats-epcot-festival-of-the-holidays-foodie-guide-2026/" target="_blank" rel="noopener">Read more at WDWInfo &rarr;</a></div>
-      </div>
-
-    </div>
+<section class="section-group">
+  <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">🍼 EPCOT Festivals</span><span class="divider-line"></span></div>
+  <div class="cards-grid">
+    <div class="card card-orange"><strong><a href="https://blogmickey.com/2026/11/2026-epcot-festival-of-the-holidays-full-menus-revealed-new-kiosks-98-new-items/" target="_blank" rel="noopener">Festival of the Holidays: 98 new items &amp; a Figment Christmas popcorn bucket</a></strong><span class="sub">EPCOT's International Festival of the Holidays is running now with full Holiday Kitchen menus revealed — new kiosks and about 98 new food and drink items this year, plus the returning Figment holiday popcorn bucket.</span><span class="note">Blog Mickey · Nov 2026</span><div class="readmore"><a href="https://blogmickey.com/2026/11/2026-epcot-festival-of-the-holidays-full-menus-revealed-new-kiosks-98-new-items/" target="_blank" rel="noopener">Read more at Blog Mickey →</a></div></div>
+    <div class="card card-yellow"><strong><a href="https://mickeyvisit.com/epcot-festival-holidays-menus-released-november-12-2026/" target="_blank" rel="noopener">All 2026 Holiday menus released</a></strong><span class="sub">Every booth menu for the 2026 festival dropped on November 12 — the full guide to what to eat and drink around World Showcase this season.</span><span class="note">Mickey Visit · Nov 12, 2026</span><div class="readmore"><a href="https://mickeyvisit.com/epcot-festival-holidays-menus-released-november-12-2026/" target="_blank" rel="noopener">Read more at Mickey Visit →</a></div></div>
+    <div class="card card-orange"><strong><a href="https://disneyworld.disney.go.com/events-tours/epcot/holiday-cookie-stroll/" target="_blank" rel="noopener">Holiday Cookie Stroll returns</a></strong><span class="sub">Collect the featured cookies from participating Holiday Kitchens and redeem your completed stroll card for a bonus treat — a festival staple, running through the end of the event.</span><span class="note">Disney (official) · 2026 season</span><div class="readmore"><a href="https://disneyworld.disney.go.com/events-tours/epcot/holiday-cookie-stroll/" target="_blank" rel="noopener">Read more at DisneyWorld.com →</a></div></div>
   </div>
+</section>
 
-  <div class="section-group" style="--accent:var(--yellow);">
-    <div class="section-divider"><span class="diamond"></span><span class="divider-label">&#127860; Dining</span><span class="divider-line"></span></div>
-    <div class="cards-grid">
-
-      <div class="card card-yellow">
-        <span class="headline"><a href="https://mickeyblog.com/2026/12/08/dig-into-the-december-flavors-around-downtown-disney/" target="_blank" rel="noopener">December flavors around Downtown Disney</a></span>
-        <span class="sub">A roundup of the seasonal treats and limited-time holiday eats popping up around Downtown Disney this month &mdash; handy if you're mapping out snack stops.</span>
-        <span class="note">MickeyBlog &middot; Dec 8, 2026</span>
-        <div class="readmore"><a href="https://mickeyblog.com/2026/12/08/dig-into-the-december-flavors-around-downtown-disney/" target="_blank" rel="noopener">Read more at MickeyBlog &rarr;</a></div>
-      </div>
-
-      <div class="card card-orange">
-        <span class="headline"><a href="https://mickeyblog.com/2026/12/08/come-with-us-to-eat-lunch-at-sanaa-in-disneys-animal-kingdom-lodge-kidani-village/" target="_blank" rel="noopener">Lunch review: Sanaa at Animal Kingdom Lodge &ndash; Kidani Village</a></span>
-        <span class="sub">A fresh look at the lunch experience at Sanaa, including the bread service and signature dishes &mdash; relevant for DVC members staying at Kidani.</span>
-        <span class="note">MickeyBlog &middot; Dec 8, 2026</span>
-        <div class="readmore"><a href="https://mickeyblog.com/2026/12/08/come-with-us-to-eat-lunch-at-sanaa-in-disneys-animal-kingdom-lodge-kidani-village/" target="_blank" rel="noopener">Read more at MickeyBlog &rarr;</a></div>
-      </div>
-
-    </div>
+<section class="section-group">
+  <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">🍽 Dining</span><span class="divider-line"></span></div>
+  <div class="cards-grid">
+    <div class="card card-yellow"><strong><a href="https://insidethemagic.net/?p=859182" target="_blank" rel="noopener">Scat Cat's Club – Café reopening in December</a></strong><span class="sub">The quick-service café at Port Orleans French Quarter is expected back this month after refurbishment; the adjoining lounge is slated to stay affected into 2027.</span><span class="note">Inside the Magic · Nov 30, 2026</span><div class="readmore"><a href="https://insidethemagic.net/?p=859182" target="_blank" rel="noopener">Read more at Inside the Magic →</a></div></div>
+    <div class="card card-orange"><strong><a href="https://insidethemagic.net/?p=859182" target="_blank" rel="noopener">Trader Sam's Tiki Terrace refurb through mid-December</a></strong><span class="sub">The Polynesian Village's outdoor Tiki Terrace is under refurbishment running through the middle of the month; several resort pool bars are also temporarily down.</span><span class="note">Inside the Magic · Nov 30, 2026</span><div class="readmore"><a href="https://insidethemagic.net/?p=859182" target="_blank" rel="noopener">Read more at Inside the Magic →</a></div></div>
   </div>
+  <div class="callout"><strong>Note:</strong> Most of this week's dining activity is festival- and refurbishment-driven (see EPCOT Festivals above). No major standalone restaurant opening or menu overhaul surfaced in the past-30-day freshness window this run.</div>
+</section>
 
-  <div class="section-group" style="--accent:var(--lavender);">
-    <div class="section-divider"><span class="diamond"></span><span class="divider-label">&#127958;&#65039; DVC Updates</span><span class="divider-line"></span></div>
-    <div class="callout">
-      <span class="lead">No major DVC-specific news in the 30-day freshness window this run.</span>
-      No new Disney Vacation Club dues, resale-policy, or resort-opening news published since Nov 10 surfaced in this run's searches. The most recent confirmed items &mdash; 2026 annual dues (up to ~9%) and the $500 resale transfer fee &mdash; both date to late 2025 and are outside the window, so they're not repeated here.
-      <br><br>
-      <strong>Banking note (source unavailable this run):</strong> Lisa's DVC Points file couldn't be read because her Mac wasn't connected to this session, so point balances weren't verified. For reference, February-use-year members' banking deadline for the current (2026) use year was <strong>September 30, 2026</strong> &mdash; now passed. Any unbanked, unused 2026-use-year points expire <strong>January 31, 2027</strong>. Check the DVC Member site &rarr; My DVC Reservations to confirm your balance.
-    </div>
+<section class="section-group">
+  <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">🏛️ DVC Updates</span><span class="divider-line"></span></div>
+  <div class="callout"><strong>Heads up:</strong> DVC had limited breaking hard news inside the 30-day window this run. The most recent notable member developments are below (dates shown so you can judge freshness).</div>
+  <div class="cards-grid">
+    <div class="card card-lavender"><strong><a href="https://mickeyvisit.com/?p=123246" target="_blank" rel="noopener">New 2027 member ticket discounts &amp; perks</a></strong><span class="sub">Disney Vacation Club announced 2027 ticket discounts and exclusive member perks, including stackable savings for current owners and special pricing offers.</span><span class="note">Mickey Visit · late Oct 2026</span><div class="readmore"><a href="https://mickeyvisit.com/?p=123246" target="_blank" rel="noopener">Read more at Mickey Visit →</a></div></div>
+    <div class="card card-purple"><strong><a href="https://dvcshop.com/disney-vacation-club-points-charts-for-2027-released/" target="_blank" rel="noopener">2027 DVC points charts released</a></strong><span class="sub">The 2027 points charts are out — worth checking before you book, as per-night point costs shift season to season across the resorts.</span><span class="note">DVC Shop</span><div class="readmore"><a href="https://dvcshop.com/disney-vacation-club-points-charts-for-2027-released/" target="_blank" rel="noopener">Read more at DVC Shop →</a></div></div>
   </div>
+</section>
 
-  <div class="section-group" style="--accent:var(--lblue);">
-    <div class="section-divider"><span class="diamond"></span><span class="divider-label">&#128674; Cruise Fleet</span><span class="divider-line"></span></div>
-    <div class="cards-grid">
-
-      <div class="card card-lblue">
-        <span class="headline"><a href="https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/" target="_blank" rel="noopener">DCL's Summer 2027 global lineup (announced earlier in 2026)</a></span>
-        <span class="sub">No new Disney Cruise Line fleet news broke in the past 30 days this run. The most recent confirmed developments remain DCL's blockbuster Summer 2027 lineup &mdash; including the Disney Wish's first European season and new destinations &mdash; announced earlier in 2026.</span>
-        <span class="note">Disney Parks Blog &middot; Earlier 2026</span>
-        <div class="readmore"><a href="https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/" target="_blank" rel="noopener">Read more at Disney Parks Blog &rarr;</a></div>
-      </div>
-
-      <div class="card card-cyan">
-        <span class="headline"><a href="https://disneyexperiences.com/dcl-press/release/disney-cruise-line-returns-to-new-york-city-offers-more-ports-to-explore-in-fall-2027-and-spring-2028/" target="_blank" rel="noopener">DCL returns to New York City for Fall 2027 &amp; Spring 2028</a></span>
-        <span class="sub">Disney Cruise Line confirmed a return to New York with additional ports for Fall 2027 and Spring 2028, plus a Canada comeback &mdash; also announced earlier in 2026, included here for planning context.</span>
-        <span class="note">Disney Experiences (Press) &middot; Earlier 2026</span>
-        <div class="readmore"><a href="https://disneyexperiences.com/dcl-press/release/disney-cruise-line-returns-to-new-york-city-offers-more-ports-to-explore-in-fall-2027-and-spring-2028/" target="_blank" rel="noopener">Read more at Disney Experiences &rarr;</a></div>
-      </div>
-
-    </div>
+<section class="section-group">
+  <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">🚢 Cruise Fleet</span><span class="divider-line"></span></div>
+  <div class="cards-grid">
+    <div class="card card-lblue"><strong><a href="https://disneycruise.disney.go.com/en-us/special-offers/" target="_blank" rel="noopener">Save up to $1,500 on voyage fare (select sailings)</a></strong><span class="sub">Disney Cruise Line is currently offering up to $1,500 USD off voyage fare on a range of select sailings — check the official special-offers page for eligible dates and ships.</span><span class="note">Disney Cruise Line (official)</span><div class="readmore"><a href="https://disneycruise.disney.go.com/en-us/special-offers/" target="_blank" rel="noopener">Read more at DisneyCruise.com →</a></div></div>
+    <div class="card card-cyan"><strong><a href="https://disneycruise.disney.go.com/special-offers/military-rates/" target="_blank" rel="noopener">Special U.S. military rates &amp; onboard credit</a></strong><span class="sub">Discounted military rates remain available on select sailings, alongside a special $250 onboard-credit offer tied to America's 250th anniversary for eligible military guests.</span><span class="note">Disney Cruise Line (official)</span><div class="readmore"><a href="https://disneycruise.disney.go.com/special-offers/military-rates/" target="_blank" rel="noopener">Read more at DisneyCruise.com →</a></div></div>
   </div>
+  <div class="callout"><strong>Note:</strong> No major DCL hard-news announcement broke inside the 30-day window this run. Context: the <em>Disney Destiny</em> (heroes &amp; villains theme) has been sailing since late 2025, and DCL's global Summer 2027 lineup (including a new ship in Europe) was unveiled earlier in 2026. See the <a href="https://disneyparksblog.com/dcl" target="_blank" rel="noopener">Disney Parks Blog DCL feed</a> for the latest.</div>
+</section>
 
-  <div class="section-group" style="--accent:var(--green);">
-    <div class="section-divider"><span class="diamond"></span><span class="divider-label">&#127909; Movies &amp; Entertainment</span><span class="divider-line"></span></div>
-    <div class="cards-grid">
-
-      <div class="card card-green">
-        <span class="headline"><a href="https://www.cbr.com/what-coming-disney-december-2026-full-list/" target="_blank" rel="noopener">What's new on Disney+ in December 2026</a></span>
-        <span class="sub">December's Disney+ slate brings holiday specials, new series and film arrivals. Toy Story 5 drew 20 million views in its first five days on the service, Disney reported with earnings &mdash; a sign of how quickly theatrical hits now convert to streaming.</span>
-        <span class="note">CBR / Disney+ &middot; Dec 2026</span>
-        <div class="readmore"><a href="https://www.cbr.com/what-coming-disney-december-2026-full-list/" target="_blank" rel="noopener">Read more at CBR &rarr;</a></div>
-      </div>
-
-      <div class="card card-lime">
-        <span class="headline"><a href="https://www.inverse.com/entertainment/star-wars-starfighter-lightsaber-mystery-kade" target="_blank" rel="noopener">Star Wars: Starfighter teaser sparks a red-lightsaber mystery</a></span>
-        <span class="sub">Fans are dissecting the new Starfighter teaser, where a red lightsaber appears around the 1:20 mark and its wielder stays unrevealed &mdash; the latest buzz for Disney's upcoming Star Wars theatrical push.</span>
-        <span class="note">Inverse &middot; Dec 8, 2026</span>
-        <div class="readmore"><a href="https://www.inverse.com/entertainment/star-wars-starfighter-lightsaber-mystery-kade" target="_blank" rel="noopener">Read more at Inverse &rarr;</a></div>
-      </div>
-
-      <div class="card card-green">
-        <span class="headline"><a href="https://www.wsls.com/business/2026/11/17/disney-theme-parks-and-streaming-services-thrive-as-new-ceo-seeks-3-billion-in-cost-savings/" target="_blank" rel="noopener">FY2027 outlook leans on 'Avengers: Doomsday' and the Super Bowl</a></span>
-        <span class="sub">Disney guided to double-digit earnings-per-share growth in fiscal 2027, concentrated in the first half, powered by the theatrical release of Avengers: Doomsday and ESPN's debut Super Bowl broadcast.</span>
-        <span class="note">The Walt Disney Company (AP) &middot; Nov 17, 2026</span>
-        <div class="readmore"><a href="https://www.wsls.com/business/2026/11/17/disney-theme-parks-and-streaming-services-thrive-as-new-ceo-seeks-3-billion-in-cost-savings/" target="_blank" rel="noopener">Read more at WSLS/AP &rarr;</a></div>
-      </div>
-
-    </div>
+<section class="section-group">
+  <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">🎦 Movies &amp; Entertainment</span><span class="divider-line"></span></div>
+  <div class="cards-grid">
+    <div class="card card-green"><strong><a href="https://insidethemagic.net/2026/11/audiences-billie-doe-hexed-disney-original-animation-thanksgiving-32-million-th1/" target="_blank" rel="noopener">Disney's "Hexed" stumbles at the box office</a></strong><span class="sub">Disney's new original animated feature "Hexed" had a soft Thanksgiving debut (~$57M global opening, roughly $32M over the holiday frame) and then dropped about 64% in its second weekend — a Wish-level disappointment for the studio.</span><span class="note">Inside the Magic · Nov 2026</span><div class="readmore"><a href="https://insidethemagic.net/2026/11/audiences-billie-doe-hexed-disney-original-animation-thanksgiving-32-million-th1/" target="_blank" rel="noopener">Read more at Inside the Magic →</a></div></div>
+    <div class="card card-lime"><strong><a href="https://geeksandgamers.com/the-hunger-games-sunrise-on-the-reaping-dominates-as-disneys-hexed-flops-box-office-breakdown/" target="_blank" rel="noopener">"The Hunger Games: Sunrise on the Reaping" tops the holiday box office</a></strong><span class="sub">Lionsgate's "Sunrise on the Reaping" dominated the Thanksgiving box office, leaving Disney's "Hexed" in third place on its opening day — a breakdown of how the holiday race shook out.</span><span class="note">Geeks + Gamers · Nov 2026</span><div class="readmore"><a href="https://geeksandgamers.com/the-hunger-games-sunrise-on-the-reaping-dominates-as-disneys-hexed-flops-box-office-breakdown/" target="_blank" rel="noopener">Read more at Geeks + Gamers →</a></div></div>
+    <div class="card card-green"><strong><a href="https://www.laughingplace.com/disney-entertainment/everything-coming-to-disney-plus-december-2026/" target="_blank" rel="noopener">On Disney+ this month: Percy Jackson S3 finale, Bluey Cookalongs &amp; NYE</a></strong><span class="sub">December highlights include the Percy Jackson Season 3 finale (Dec 11), "Diary of a Wimpy Kid Christmas: The Getaway" (Dec 4), "Bluey Cookalongs" (Dec 16), The Game Awards 2026 (Dec 10), and Dick Clark's New Year's Rockin' Eve streaming Dec 31 — a first for Disney+.</span><span class="note">Laughing Place · Nov 19, 2026</span><div class="readmore"><a href="https://www.laughingplace.com/disney-entertainment/everything-coming-to-disney-plus-december-2026/" target="_blank" rel="noopener">Read more at Laughing Place →</a></div></div>
   </div>
+</section>
 
-  <div class="section-group" style="--accent:var(--yellow);">
-    <div class="section-divider"><span class="diamond"></span><span class="divider-label">&#128176; Deals &amp; Discounts</span><span class="divider-line"></span></div>
-    <div class="cards-grid">
-
-      <div class="card card-yellow">
-        <span class="headline"><a href="https://mickeyvisit.com/disney-visa-cardmember-perks-december-7-2026/" target="_blank" rel="noopener">Disney Visa: December cardmember offers (hotels, pins, Nat Geo, coffee)</a></span>
-        <span class="sub">Public offers for Disney Visa cardmembers include up to 20&ndash;30% off select Disneyland Resort premium rooms (winter&ndash;spring), up to 40% off Aulani stays in 2027, exclusive 2026 Mickey and Zootopia pins ($21.99), a free Joffrey's tote with 3 coffee bags (code JOLLY26), and discounted National Geographic bundles.</span>
-        <span class="note">Mickey Visit &middot; Dec 7, 2026</span>
-        <div class="readmore"><a href="https://mickeyvisit.com/disney-visa-cardmember-perks-december-7-2026/" target="_blank" rel="noopener">Read more at Mickey Visit &rarr;</a></div>
-      </div>
-
-      <div class="card card-orange">
-        <span class="headline"><a href="https://mickeyvisit.com/disney-offering-new-discounts-december-6-2026/" target="_blank" rel="noopener">New Disney discounts: savings on tickets &amp; select resort stays</a></span>
-        <span class="sub">Disney released a fresh wave of discounts in early December with savings on tickets and select resort hotel stays &mdash; on top of Black Friday&ndash;era offers still running for public, passholder and Florida-resident guests.</span>
-        <span class="note">Mickey Visit &middot; Dec 6, 2026</span>
-        <div class="readmore"><a href="https://mickeyvisit.com/disney-offering-new-discounts-december-6-2026/" target="_blank" rel="noopener">Read more at Mickey Visit &rarr;</a></div>
-      </div>
-
-      <div class="card card-lime">
-        <span class="headline"><a href="https://mickeyvisit.com/new-disneyland-ticket-discount-december-4-2026/" target="_blank" rel="noopener">Disneyland: 5% off most ticket types &amp; Lightning Lane</a></span>
-        <span class="sub">A new Disneyland Resort discount knocks 5% off most ticket types and Lightning Lane Multi Pass purchases &mdash; a small but stackable saving for a West Coast trip.</span>
-        <span class="note">Mickey Visit &middot; Dec 4, 2026</span>
-        <div class="readmore"><a href="https://mickeyvisit.com/new-disneyland-ticket-discount-december-4-2026/" target="_blank" rel="noopener">Read more at Mickey Visit &rarr;</a></div>
-      </div>
-
-      <div class="card card-yellow">
-        <span class="headline"><a href="https://www.wdwinfo.com/walt-disney-world/new-disney-world-florida-resident-resort-discounts-for-early-2027/" target="_blank" rel="noopener">Disney World 2027 room discounts: up to 35% (passholder) / 30% (FL resident)</a></span>
-        <span class="sub">Disney World confirmed resort room discounts for January&ndash;April 2027 across public, Visa, Annual Passholder and Florida-resident tiers &mdash; passholders up to 35% off and Florida residents up to 30% off select stays. Book windows vary by offer.</span>
-        <span class="note">WDWInfo / Inside the Magic &middot; Nov 6, 2026</span>
-        <div class="readmore"><a href="https://www.wdwinfo.com/walt-disney-world/new-disney-world-florida-resident-resort-discounts-for-early-2027/" target="_blank" rel="noopener">Read more at WDWInfo &rarr;</a></div>
-      </div>
-
-      <div class="card card-orange">
-        <span class="headline"><a href="https://mickeyvisit.com/disney-gift-card-discounts-available-now-november-7-2026/" target="_blank" rel="noopener">Disney gift card discounts: Sam's Club sold out, BJ's still active</a></span>
-        <span class="sub">The warehouse-club Disney gift card deals come and go fast &mdash; Sam's Club's $500-for-$450 offer sold out, while BJ's has listed a $500 physical Disney gift card around $474. Always confirm current pricing and stock before buying.</span>
-        <span class="note">Mickey Visit &middot; Nov 7, 2026</span>
-        <div class="readmore"><a href="https://mickeyvisit.com/disney-gift-card-discounts-available-now-november-7-2026/" target="_blank" rel="noopener">Read more at Mickey Visit &rarr;</a></div>
-      </div>
-
-      <div class="card card-lime">
-        <span class="headline"><a href="https://disneycruise.disney.go.com/special-offers/" target="_blank" rel="noopener">Disney Cruise Line: 20% off fare + $250 onboard credit on select sailings</a></span>
-        <span class="sub">DCL is running a limited-time offer of 20% off voyage fare plus a $250 onboard credit on select sailings, alongside its standing U.S. military rates (and a $250 military onboard-credit offer tied to America's 250th).</span>
-        <span class="note">Disney Cruise Line &middot; Current</span>
-        <div class="readmore"><a href="https://disneycruise.disney.go.com/special-offers/" target="_blank" rel="noopener">Read more at Disney Cruise Line &rarr;</a></div>
-      </div>
-
-    </div>
-    <div class="callout" style="margin-top:18px;">
-      <span class="lead">Sources checked with nothing fresh to add this run:</span>
-      <strong>Airfare to Orlando (MCO):</strong> Southwest, JetBlue, Spirit and Frontier were all checked &mdash; no verified, dedicated December 2026 MCO fare sale was confirmed (standard low fares only), so no airfare item is listed rather than surfacing a stale one.
-      <strong>Costco / Target RedCard / Kroger fuel points / Disney Movie Insiders:</strong> no fresh, dated Disney gift-card promotions confirmed this run.
-    </div>
+<section class="section-group">
+  <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">💰 Deals &amp; Discounts</span><span class="divider-line"></span></div>
+  <div class="cards-grid">
+    <div class="card card-yellow"><strong><a href="https://mickeyvisit.com/disney-visa-cardmember-perks-december-7-2026/" target="_blank" rel="noopener">Disney Visa: 12 new cardmember perks</a></strong><span class="sub">Disney announced a fresh slate of a dozen exclusive perks for Disney Visa cardmembers — park, resort, and merchandise benefits. Current limited-time offers are posted on the Disney Rewards site.</span><span class="note">Mickey Visit · Dec 7, 2026</span><div class="readmore"><a href="https://disneyrewards.com/offers/" target="_blank" rel="noopener">Read more at DisneyRewards.com →</a></div></div>
+    <div class="card card-orange"><strong><a href="https://www.dealnews.com/Disney-500-Gift-Card-at-Sams-Club-for-450-email-delivery/21825407.html" target="_blank" rel="noopener">Sam's Club: $500 Disney gift card for $450</a></strong><span class="sub">A $500 Disney Gift Card (email delivery) for $450 — a 10% discount — has been available at Sam's Club. These drops sell out fast; an earlier November run already sold out, so grab it if it's live.</span><span class="note">DealNews · Nov 2026</span><div class="readmore"><a href="https://www.dealnews.com/Disney-500-Gift-Card-at-Sams-Club-for-450-email-delivery/21825407.html" target="_blank" rel="noopener">Read more at DealNews →</a></div></div>
+    <div class="card card-lime"><strong><a href="https://disneyworld.disney.go.com/special-offers/passholder-holiday-2026-room-offer/" target="_blank" rel="noopener">Passholder holiday room offer + up to 35% off spring 2027</a></strong><span class="sub">Annual Passholders have a current holiday 2026 resort room discount, plus a winter/spring 2027 offer with savings up to ~35% off select hotels. Check eligible resorts and dates on the official offers pages.</span><span class="note">Disney (official) · active</span><div class="readmore"><a href="https://disneyworld.disney.go.com/special-offers/passholder-spring-2027-room-offer/" target="_blank" rel="noopener">Read more at DisneyWorld.com →</a></div></div>
+    <div class="card card-yellow"><strong><a href="https://disneycruise.disney.go.com/en-us/special-offers/" target="_blank" rel="noopener">DCL: up to $1,500 off + $250 military onboard credit</a></strong><span class="sub">Disney Cruise Line is running up to $1,500 off voyage fare on select sailings and a $250 military onboard-credit offer — stackable savings worth a look if a 2027 sailing is on your radar.</span><span class="note">Disney Cruise Line (official)</span><div class="readmore"><a href="https://disneycruise.disney.go.com/en-us/special-offers/" target="_blank" rel="noopener">Read more at DisneyCruise.com →</a></div></div>
+    <div class="card card-orange"><strong><a href="https://www.jetblue.com/en/flights-to-orlando" target="_blank" rel="noopener">Airfare to MCO: JetBlue &amp; Southwest low fares</a></strong><span class="sub">JetBlue is advertising Orlando fares from as low as ~$59 one-way and Southwest from the ~$50–$70 range on select routes — good for pricing a quick 2027 trip.</span><span class="note">JetBlue / Southwest (official)</span><div class="readmore"><a href="https://www.southwest.com/html/air/routes/routes-to-orlando.html" target="_blank" rel="noopener">Read more at Southwest.com →</a></div></div>
   </div>
+  <div class="callout"><strong>Checked but no fresh public deal surfaced this run:</strong> Costco (no active public Disney gift-card discount surfaced — historically ~$225 for a $250 card when it appears), BJ's, Target RedCard 5%, Kroger fuel points, Mousesavers, and Chip &amp; Co. roundups. (Personal Disney Visa offer codes and balances are intentionally excluded.)</div>
+</section>
 
-  <div class="section-group" style="--accent:var(--cyan);">
-    <div class="section-divider"><span class="diamond"></span><span class="divider-label">&#128250; YouTube &amp; Community</span><span class="divider-line"></span></div>
-    <div class="cards-grid">
+<section class="section-group">
+  <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">📺 YouTube &amp; Community</span><span class="divider-line"></span></div>
+  <div class="callout"><strong>No fresh dated creator videos could be verified via web search this run.</strong><span class="sub">Web search did not surface direct, dated video URLs within the 14-day window for the tracked creators, and per the link rule we don't link channel pages as individual stories. Creators checked this run: <strong>DFB Guide / Disney Food Blog, AllEars.Net, DVC Fan (The DVC Show), The Tim Tracker, Mammoth Club, Provost Park Pass,</strong> and <strong>Mickey Views.</strong> For the latest uploads, their channels are the best live source — e.g. <a href="https://www.youtube.com/@DisneyFoodBlogVideos" target="_blank" rel="noopener">DFB Guide</a>, <a href="https://www.youtube.com/@AllEarsNet" target="_blank" rel="noopener">AllEars</a>, <a href="https://www.youtube.com/@TheTimTracker" target="_blank" rel="noopener">The Tim Tracker</a>, and <a href="https://www.youtube.com/@DVCFan" target="_blank" rel="noopener">DVC Fan</a>.</span></div>
+</section>
 
-      <div class="card card-cyan">
-        <span class="headline"><a href="https://mickeyblog.com/2026/12/08/room-tour-refurbished-standard-room-at-disneys-animal-kingdom-lodge-jambo-house/" target="_blank" rel="noopener">Room tour: refurbished Standard Room at Animal Kingdom Lodge &ndash; Jambo House</a></span>
-        <span class="sub">A walk-through of the newly refurbished standard rooms at Jambo House &mdash; worth a look if you're weighing a stay there next year.</span>
-        <span class="note">MickeyBlog &middot; Dec 8, 2026</span>
-        <div class="readmore"><a href="https://mickeyblog.com/2026/12/08/room-tour-refurbished-standard-room-at-disneys-animal-kingdom-lodge-jambo-house/" target="_blank" rel="noopener">Read more at MickeyBlog &rarr;</a></div>
-      </div>
-
-      <div class="card card-blue">
-        <span class="headline"><a href="https://laughingplace.com/disney-merchandise/barely-necessities-round-up-december-8th" target="_blank" rel="noopener">"Barely Necessities" Disney merchandise round-up (Dec 8)</a></span>
-        <span class="sub">Laughing Place's daily merch show recaps the newest Disney Store and parks arrivals for the week of December 6&ndash;12 &mdash; a quick scan of what's hitting shelves now.</span>
-        <span class="note">Laughing Place &middot; Dec 8, 2026</span>
-        <div class="readmore"><a href="https://laughingplace.com/disney-merchandise/barely-necessities-round-up-december-8th" target="_blank" rel="noopener">Read more at Laughing Place &rarr;</a></div>
-      </div>
-
-      <div class="card card-purple">
-        <span class="headline"><a href="https://mickeyblog.com/2026/12/06/whats-new-on-disney-and-hulu-this-week-december-6-12" target="_blank" rel="noopener">What's new on Disney+ and Hulu this week (Dec 6&ndash;12)</a></span>
-        <span class="sub">A community roundup of everything arriving on Disney+ and Hulu this week &mdash; handy for planning holiday watch nights.</span>
-        <span class="note">MickeyBlog &middot; Dec 6, 2026</span>
-        <div class="readmore"><a href="https://mickeyblog.com/2026/12/06/whats-new-on-disney-and-hulu-this-week-december-6-12" target="_blank" rel="noopener">Read more at MickeyBlog &rarr;</a></div>
-      </div>
-
-    </div>
-    <div class="callout" style="margin-top:18px;">
-      <span class="lead">YouTube creators checked this run:</span>
-      DFB Guide / Disney Food Blog, AllEars.Net, DVC Fan, Tim Tracker, Mammoth Club, Provost Park Pass and Mickey Views were all searched. Direct links to brand-new (within 14 days) individual videos couldn't be reliably confirmed through search this run, so none are listed rather than linking to stale or channel-level pages. Verified fresh community coverage from MickeyBlog and Laughing Place appears above.
-    </div>
+<section class="section-group">
+  <div class="section-divider"><span class="divider-accent"></span><span class="divider-label">📅 Upcoming Events</span><span class="divider-line"></span></div>
+  <div class="cards-grid">
+    <div class="card card-green"><strong><a href="https://disneyworld.disney.go.com/events-tours/calendar/" target="_blank" rel="noopener">EPCOT Festival of the Holidays &amp; Candlelight Processional</a></strong><span class="sub">Running now through the end of December — World Showcase Holiday Kitchens, holiday storytellers, and the Candlelight Processional nightly at the America Gardens Theatre.</span><span class="note">Disney calendar · through late Dec</span><div class="readmore"><a href="https://disneyworld.disney.go.com/events-tours/calendar/" target="_blank" rel="noopener">Read more at DisneyWorld.com →</a></div></div>
+    <div class="card card-lime"><strong><a href="https://disneyparksblog.com/holidays-at-disney-parks/" target="_blank" rel="noopener">Holidays across Walt Disney World</a></strong><span class="sub">Castle projections, Jollywood Nights at Hollywood Studios, resort décor and gingerbread displays, and Magic Kingdom holiday party nights continue through the Christmas season.</span><span class="note">Disney Parks Blog · 2026 season</span><div class="readmore"><a href="https://disneyparksblog.com/holidays-at-disney-parks/" target="_blank" rel="noopener">Read more at Disney Parks Blog →</a></div></div>
+    <div class="card card-green"><strong><a href="https://disneyworld.disney.go.com/events-tours/calendar/" target="_blank" rel="noopener">New Year's Eve &amp; runDisney Marathon Weekend ahead</a></strong><span class="sub">Parks celebrate New Year's Eve (Dec 31) with extended hours and fireworks, and the runDisney Walt Disney World Marathon Weekend returns in early January 2027.</span><span class="note">Disney calendar · Dec 31 / early Jan</span><div class="readmore"><a href="https://disneyworld.disney.go.com/events-tours/calendar/" target="_blank" rel="noopener">Read more at DisneyWorld.com →</a></div></div>
   </div>
+</section>
 
-  <div class="section-group" style="--accent:var(--lime);">
-    <div class="section-divider"><span class="diamond"></span><span class="divider-label">&#128197; Upcoming Events</span><span class="divider-line"></span></div>
-    <div class="cards-grid">
-
-      <div class="card card-green">
-        <span class="headline"><a href="https://disneyparksblog.com/wdw/epcot-international-festival-of-the-arts-dates-and-offerings/" target="_blank" rel="noopener">EPCOT International Festival of the Arts 2027: dates &amp; Disney on Broadway</a></span>
-        <span class="sub">The Festival of the Arts returns to EPCOT in early 2027 with the Disney on Broadway Concert Series, Food Studios and the Expression Section. Dates and offerings have been officially revealed &mdash; it follows right after Festival of the Holidays wraps.</span>
-        <span class="note">Disney Parks Blog &middot; 2027 dates confirmed</span>
-        <div class="readmore"><a href="https://disneyparksblog.com/wdw/epcot-international-festival-of-the-arts-dates-and-offerings/" target="_blank" rel="noopener">Read more at Disney Parks Blog &rarr;</a></div>
-      </div>
-
-      <div class="card card-lime">
-        <span class="headline"><a href="https://disneyparksblog.com/wdw/disney-after-hours-dates-tickets-tips/" target="_blank" rel="noopener">Disney After Hours 2027 dates announced across three parks</a></span>
-        <span class="sub">Walt Disney World's 2027 Disney After Hours schedule is out, with separately-ticketed late-night events offering lower crowds and shorter waits at multiple parks &mdash; planning tips and dates are posted.</span>
-        <span class="note">Disney Parks Blog / Laughing Place &middot; 2027 schedule</span>
-        <div class="readmore"><a href="https://disneyparksblog.com/wdw/disney-after-hours-dates-tickets-tips/" target="_blank" rel="noopener">Read more at Disney Parks Blog &rarr;</a></div>
-      </div>
-
-      <div class="card card-green">
-        <span class="headline"><a href="https://mickeyvisit.com/disney-world-announces-2027-dates-epcot-festivals-september-10-2026/" target="_blank" rel="noopener">2027 EPCOT festival dates &amp; offerings revealed</a></span>
-        <span class="sub">Disney World has published its full 2027 EPCOT festival calendar &mdash; Festival of the Arts, Flower &amp; Garden, Food &amp; Wine and Festival of the Holidays &mdash; so you can slot a trip around your favorite event.</span>
-        <span class="note">Mickey Visit &middot; Sept 10, 2026</span>
-        <div class="readmore"><a href="https://mickeyvisit.com/disney-world-announces-2027-dates-epcot-festivals-september-10-2026/" target="_blank" rel="noopener">Read more at Mickey Visit &rarr;</a></div>
-      </div>
-
-    </div>
-  </div>
-
-  <footer>
-    Generated on Thursday, December 10, 2026 at 3:37 AM ET.<br>
-    <span class="updated">&#10024; Last updated: Thu, Dec 10 at 3:37 AM ET</span>
-  </footer>
-
-</div>
+</main>
+<footer>Lisa's Hub · Generated on Friday, December 11, 2026 at 3:38 AM ET · Last updated <span class="timestamp-badge" id="updated-badge">Fri, Dec 11 at 3:38 AM ET</span><div class="footer-clock" id="footer-clock"></div></footer>
+<script>
+function updateClock(){const now=new Date();const dateStr=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});const timeStr=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true});const combined=dateStr+' · '+timeStr;const hDate=document.getElementById('header-date');const hTime=document.getElementById('header-time');const footer=document.getElementById('footer-clock');if(hDate)hDate.textContent=dateStr+' · ';if(hTime)hTime.textContent=timeStr;if(footer)footer.textContent=combined;const badge=document.getElementById('updated-badge');if(badge&&badge.textContent.trim()==='DYNAMIC'+'_TIMESTAMP'){badge.textContent='…';var pg=(location.pathname.split('/').pop()||'index.html');fetch('https://api.github.com/repos/lisaprocz-rgb/crispy-octo-goggles/commits?path='+encodeURIComponent(pg)+'&per_page=1').then(function(r){return r.json();}).then(function(d){var t=new Date(d[0].commit.committer.date);var ds=t.toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'});var tm=t.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hour12:true});badge.textContent=ds+' at '+tm+' ET';}).catch(function(){badge.textContent='unavailable';});}}
+updateClock();setInterval(updateClock,1000);
+</script>
 </body>
 </html>
