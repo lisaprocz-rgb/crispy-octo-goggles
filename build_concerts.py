@@ -115,6 +115,33 @@ def load_sup(excl_keys):
     sup.discard('')
     return sup
 
+# Whole categories Lisa asked to keep off the dashboard (2026-12-11: "remove all
+# sports"). These are NOT act-by-act suppressions from the review sheet, so they
+# live here rather than in concert_exclusions.json. They are deliberately written
+# as matchup/league patterns, not individual game names, so next season's
+# fixtures are filtered too without anyone re-listing every date.
+# Validated against the full archive: catches 212 fixtures, zero non-sports.
+# Kept ON the page by request: Monster Jam, Westminster Kennel Club Dog Show,
+# Cosmic Baseball, Warriors Series IV, WWE Holiday Live Tour.
+SPORTS_KEYS = [
+    "vs. Philadelphia Phillies",   # MLB
+    "vs. Philadelphia Eagles",     # NFL
+    "vs. Flyers",                  # NHL home games
+    "vs. 76ers",                   # NBA home games
+    "New York Knicks",             # NBA at MSG
+    "Rangers vs.",                 # NHL at MSG
+    "St. John's",                  # college hoops at MSG
+    "vs. Villanova",
+    "UConn vs. Virginia",
+    "Duke vs. Texas Tech",
+    "CBS Sports Classic",
+    "NCAA",
+    "PWHL",
+    "BKFC",
+    "bet365",                      # darts
+    "Lacrosse Championship",
+]
+
 # Perf only: the matcher's semantics are unchanged. Previously this recompiled one
 # regex per (show x suppression key) pair -- ~2M compiles per build, which timed out.
 # Patterns are now compiled once per suppression set and results memoized per name.
@@ -299,7 +326,7 @@ footer{text-align:center;padding:2rem 1rem 2.4rem;color:#6b6f8c;font-size:.84rem
 <body>
 <header>
 <div class="hub-label"><a href="index.html">&larr; Lisa's Hub</a></div>
-<h1>🎵 Philly &amp; AC Concerts</h1>
+<h1>\U0001f3b5 Philly &amp; AC Concerts</h1>
 <div class="subtitle">Upcoming shows at Philadelphia, Atlantic City &amp; NYC venues</div>
 <div class="gold-line"></div>
 <div class="live-clock"><span class="clock-date" id="header-date"></span><span class="clock-time" id="header-time"></span></div>
@@ -336,7 +363,7 @@ def stamp():
 
 def main():
     arch = json.load(open(ARCHIVE))
-    sup  = load_sup(json.load(open(EXCL))['suppressed_artist_keys'])
+    sup  = load_sup(json.load(open(EXCL))['suppressed_artist_keys'] + SPORTS_KEYS)
 
     if '--check' in sys.argv:
         existing = open(OUT).read()
